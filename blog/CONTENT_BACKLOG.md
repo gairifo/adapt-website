@@ -79,12 +79,12 @@ Articles are picked in priority order (P0 first). When published, move the entry
   - Target keyword: `ai code migration`, `llm code conversion`
   - Angle: Technical credibility piece. Explain the difference between "ask GPT to rewrite" and deterministic AST-level parsing with AI-assisted generation.
 
-- [ ] **OutSystems ODC Migration: What Customers Need to Know**
+- [x] **OutSystems ODC Migration: What Customers Need to Know**
   - Target keyword: `outsystems odc`, `outsystems developer cloud migration`
   - Angle: ODC is itself a forced migration. Why not migrate to something you own instead?
   - Internal links: /outsystems
 
-- [ ] **The Hidden Costs of Low-Code: Licensing, Lock-In, and the Talent Tax**
+- [x] **The Hidden Costs of Low-Code: Licensing, Lock-In, and the Talent Tax**
   - Target keyword: `low code hidden costs`, `low code disadvantages`
   - Angle: Balanced analysis. Low-code has real benefits — but the costs compound. Adapt helps when the math flips.
 
@@ -125,3 +125,5 @@ Articles are picked in priority order (P0 first). When published, move the entry
 - [x] **What Happens When Your Low-Code Vendor Gets Acquired** — published 2026-10-19, slug: /blog/low-code-vendor-acquisition-risk
 - [x] **PowerBuilder Migration: A Practical Guide for Enterprises Still Running PB Apps** — published 2026-10-26, slug: /blog/powerbuilder-migration-guide
 - [x] **How We Use AI to Parse Legacy Codebases (Without Hallucinating Business Logic)** — published 2026-10-26, slug: /blog/ai-legacy-code-migration
+- [x] **OutSystems ODC Migration: What Every Customer Needs to Know** — published 2026-11-02, slug: /blog/outsystems-odc-migration
+- [x] **The Hidden Costs of Low-Code: Licensing, Lock-In, and the Talent Tax** — published 2026-11-02, slug: /blog/low-code-hidden-costs

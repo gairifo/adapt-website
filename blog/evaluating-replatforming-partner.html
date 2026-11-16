@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Evaluate a Replatforming Partner: 10 Questions CTOs Should Ask | Adapt Systems Blog</title>
+  <meta name="description" content="Before you sign an SOW, ask these 10 questions. They separate replatforming partners who deliver from those who over-promise and under-scope." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/evaluating-replatforming-partner" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Evaluate a Replatforming Partner: 10 Questions CTOs Should Ask | Adapt Systems" />
+  <meta property="og:description" content="Before you sign an SOW, ask these 10 questions. They separate replatforming partners who deliver from those who over-promise and under-scope." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/evaluating-replatforming-partner" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero { padding: 96px 0 48px; }
+    .article-hero h1 { max-width: 24ch; font-size: clamp(2rem, 4vw, 3rem); }
+    .article-meta { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+    .article-tag { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: var(--radius-pill); }
+    .article-date { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-reading-time { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-body { max-width: 720px; margin: 0 auto; padding: 48px 0 96px; }
+    .article-body h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 48px 0 16px; color: var(--ink); }
+    .article-body h3 { font-size: 1.125rem; font-weight: 600; margin: 32px 0 12px; color: var(--ink); }
+    .article-body p { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; }
+    .article-body ul, .article-body ol { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; padding-left: 24px; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .article-body a:hover { color: var(--accent-ink); }
+    .article-body blockquote { border-left: 3px solid var(--accent); margin: 32px 0; padding: 16px 24px; background: var(--surface-alt); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .article-body blockquote p { margin: 0; color: var(--ink); font-style: italic; }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-cta-inline { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin: 48px 0; text-align: center; }
+    .article-cta-inline h3 { margin: 0 0 8px; color: var(--ink); }
+    .article-cta-inline p { color: var(--ink-2); margin: 0 0 20px; font-size: 0.9375rem; }
+    .article-nav { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-nav a { color: var(--accent); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+    .article-nav a:hover { color: var(--accent-ink); }
+    @media (max-width: 980px) { .article-hero { padding: 64px 0 32px; } .article-body { padding: 32px 0 64px; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adapt Systems",
+  "url": "https://adapt-systems.com/",
+  "logo": "https://adapt-systems.com/assets/favicon-512.png"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted", wait_for_update: 500 });
+  gtag("js", new Date());
+  gtag("config", "G-3E4M86V6NF");
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">Buyer's Guide</p>
+          <h1 id="article-title">How to Evaluate a Replatforming Partner: 10 Questions CTOs Should Ask</h1>
+          <div class="article-meta">
+            <span class="article-tag">Strategy</span>
+            <span class="article-date">2026-11-16</span>
+            <span class="article-reading-time">6 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <!-- ARTICLE_CONTENT_START -->
+
+          <p>Gartner published a stark warning in June 2026: more than 70% of mainframe exit projects will fail, largely because organisations over-rely on AI tools that cannot handle the complexity of real legacy systems. That failure rate is not unique to mainframes. Survey after survey puts the broader legacy modernisation failure rate between 70% and 75%&mdash;projects that run over budget, miss scope, or quietly stall and get shelved. The common thread is rarely the technology. It is the partner selection decision made months before a line of code was touched.</p>
+
+          <p>This article is a buyer's guide for CTOs and VPs of Engineering evaluating replatforming partners. Each question is designed to surface the gap between what a vendor sells and what they actually deliver.</p>
+
+          <h2>1. Do You Audit Before You Price?</h2>
+
+          <p>Any partner willing to price a replatforming engagement from a one-hour discovery call and a system overview deck is either guessing or pricing in a very large risk buffer. Legacy systems contain surprises by definition: undocumented stored procedures, data model quirks, integrations that exist only in someone's memory. A serious partner will insist on a structured assessment&mdash;typically 2&ndash;6 weeks&mdash;before quoting the full engagement. The audit output should include an application inventory, a dependency map, a data complexity assessment, and a written exit-path recommendation. If a vendor skips the audit and goes straight to an SOW, treat it as a red flag.</p>
+
+          <h2>2. Is This Fixed Price or Time-and-Materials?</h2>
+
+          <p>Time-and-materials engagements transfer all risk to you. Every scope ambiguity, every integration surprise, every rework cycle becomes a line item on your invoice. For a well-scoped replatforming engagement, there is no reason a credible partner cannot offer a fixed price&mdash;provided they completed a thorough audit first. Fixed price forces the vendor to understand the problem before they accept it. Ask for a fixed-price commitment on each phase and understand exactly what triggers a change order. A partner who refuses to fix price after a completed audit is signalling that they do not have confidence in their own process.</p>
+
+          <h2>3. Who Owns the Code at the End?</h2>
+
+          <p>This is non-negotiable, yet it is surprisingly often buried in standard terms. Some SI contracts contain clauses that give the vendor a perpetual licence to your codebase, rights to reuse components in other client engagements, or escrow arrangements that give them leverage at contract renewal. Full IP ownership&mdash;clean assignment, no residual vendor rights&mdash;should be a baseline requirement. Ask for the IP clause in plain language before you sign anything. The goal of replatforming is to own your stack; a contract that leaves a vendor's fingerprints on your code defeats the purpose.</p>
+
+          <h2>4. What Inputs Do You Work From?</h2>
+
+          <p>A replatforming partner's methodology should be built around inputs you own: database schemas and data, API contracts, stored procedures and business logic, documentation, and observed application behaviour. Ask explicitly: what does your team actually read and work from during a migration? The answer tells you a great deal about methodology rigour. Partners who rely heavily on the running application as their primary source of truth are exposed to vendor licensing restrictions on inspecting or extracting from that application. Working from client-owned inputs is both cleaner from a legal standpoint and more reliable as an engineering discipline&mdash;because it forces explicitness about what the new system must reproduce.</p>
+
+          <!-- CTA inline after 4th section -->
+          <div class="article-cta-inline">
+            <h3>Not sure how to structure the evaluation?</h3>
+            <p>The Adapt Replatforming Audit runs 4 weeks, is fixed price, and ends with a written exit plan and a quote for the factory phase&mdash;so you have the information you need before committing to anything larger.</p>
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a discovery call</a>
+          </div>
+
+          <h2>5. Can You Phase the Delivery?</h2>
+
+          <p>Big-bang cutovers&mdash;where the old system is switched off and the new system goes live simultaneously&mdash;concentrate all project risk into a single moment. For anything beyond a simple CRUD application, they are extremely high-risk. A credible partner should be able to describe a phased delivery model: modules or functional areas that go live incrementally, with the legacy system running in parallel until confidence is established. Ask how they handle rollback if a phase has problems. If the answer is "we plan carefully so rollback won't be necessary," that is not an answer&mdash;it is a platitude. Good partners plan for rollback because surprises happen.</p>
+
+          <h2>6. How Do You Verify That the New System Behaves Like the Old One?</h2>
+
+          <p>Equivalence testing&mdash;systematically verifying that the new application produces the same outputs as the old one for the same inputs&mdash;is the discipline that separates a replatforming from a rewrite that happened to get finished. Ask the vendor to describe their testing methodology in concrete terms: how do they capture expected behaviour from the legacy system? How do they generate test cases? How do they handle edge cases in business logic that are undocumented? A vague answer ("we do thorough QA") is not sufficient. You are looking for a structured approach to building a behavioural specification from the running system and verifying the new system against it.</p>
+
+          <h2>7. What Does Your Team's Bench Actually Look Like?</h2>
+
+          <p>Large SIs routinely win deals with senior architects and deliver with junior teams. Ask who will be on your account after the SOW is signed. Get names. Ask for the CVs of the engineers who will own the structural decisions. Ask what percentage of the team's time will be AI-generated output versus senior-reviewed output. AI-assisted development is now standard across the industry&mdash;the differentiator is the quality of human oversight, not whether AI is in the loop. A team where senior architects own every structural decision is fundamentally different from a team where juniors ship AI output and seniors review it in bulk.</p>
+
+          <h2>8. Can You Show a Reference Migration on a Similar Stack?</h2>
+
+          <p>Replatforming expertise is specific. A strong track record migrating <a href="/outsystems">OutSystems</a> applications does not automatically translate to <a href="/oracle-forms">Oracle Forms</a> expertise, and vice versa. Ask for a reference customer on the same source stack as yours&mdash;and ideally the same target. Ask what went wrong on that engagement and how it was resolved. Any partner who cannot point to a completed migration on your stack, or who declines to put you in contact with a reference, is asking you to be an early experiment. That is a risk worth pricing explicitly.</p>
+
+          <h2>9. What Is the Change Management Plan?</h2>
+
+          <p>Migration projects that succeed technically still fail when users do not adopt the new system. This is especially common in enterprises where the legacy application has become deeply embedded in workflows that are not documented anywhere. Ask what the partner does for stakeholder alignment, training, and cutover communication. Ask whether they have a plan for the team that currently supports the legacy system&mdash;because those people hold institutional knowledge the technical team will need. A partner who treats change management as the client's problem and not a shared responsibility is leaving a material delivery risk unaddressed.</p>
+
+          <h2>10. What Happens If the Scope Changes?</h2>
+
+          <p>No replatforming engagement proceeds exactly as scoped. Requirements evolve, integrations turn out to be more complex than the audit revealed, the business decides to add a capability that was out of scope. Ask for the change order process in writing: what triggers one, how is it priced, and what happens to the timeline? A partner who is vague about change orders in the sales process will use them aggressively once the engagement is under way. Clear, pre-agreed change order protocols are a sign of a mature delivery organisation.</p>
+
+          <h2>Putting It Together</h2>
+
+          <p>These ten questions are not a gotcha list&mdash;they are a conversation starter. A strong replatforming partner will welcome them, because they have clear, specific answers developed from real project experience. The partners worth hiring are the ones who can tell you exactly what their audit covers, exactly who will be on your account, exactly how they verify equivalence, and exactly what a fixed-price commitment means in their contract. The partners worth avoiding redirect every hard question to a future workshop.</p>
+
+          <p>The <a href="/">Adapt approach</a> starts with a fixed-price, 4-week <a href="/#process">Replatforming Audit</a>&mdash;a structured assessment that answers most of these questions from the inside before you commit to anything larger. For further reading, see our guide on the <a href="/blog/legacy-migration-risks">five most common migration failures</a> and the <a href="/blog/replatforming-decision-matrix">replatforming decision matrix for CTOs</a>.</p>
+
+          <!-- ARTICLE_CONTENT_END -->
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

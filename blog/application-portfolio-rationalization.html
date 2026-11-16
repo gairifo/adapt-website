@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enterprise Application Portfolio Rationalization: A CTO's Guide | Adapt Systems Blog</title>
+  <meta name="description" content="A practical framework for CTOs to decide which applications to migrate, retire, or retain — and how to build a modernization roadmap that survives budget cycles." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/application-portfolio-rationalization" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Enterprise Application Portfolio Rationalization: A CTO's Guide | Adapt Systems" />
+  <meta property="og:description" content="A practical framework for CTOs to decide which applications to migrate, retire, or retain — and how to build a modernization roadmap that survives budget cycles." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/application-portfolio-rationalization" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero { padding: 96px 0 48px; }
+    .article-hero h1 { max-width: 24ch; font-size: clamp(2rem, 4vw, 3rem); }
+    .article-meta { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+    .article-tag { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: var(--radius-pill); }
+    .article-date { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-reading-time { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-body { max-width: 720px; margin: 0 auto; padding: 48px 0 96px; }
+    .article-body h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 48px 0 16px; color: var(--ink); }
+    .article-body h3 { font-size: 1.125rem; font-weight: 600; margin: 32px 0 12px; color: var(--ink); }
+    .article-body p { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; }
+    .article-body ul, .article-body ol { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; padding-left: 24px; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .article-body a:hover { color: var(--accent-ink); }
+    .article-body blockquote { border-left: 3px solid var(--accent); margin: 32px 0; padding: 16px 24px; background: var(--surface-alt); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .article-body blockquote p { margin: 0; color: var(--ink); font-style: italic; }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-cta-inline { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin: 48px 0; text-align: center; }
+    .article-cta-inline h3 { margin: 0 0 8px; color: var(--ink); }
+    .article-cta-inline p { color: var(--ink-2); margin: 0 0 20px; font-size: 0.9375rem; }
+    .article-nav { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-nav a { color: var(--accent); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+    .article-nav a:hover { color: var(--accent-ink); }
+    @media (max-width: 980px) { .article-hero { padding: 64px 0 32px; } .article-body { padding: 32px 0 64px; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adapt Systems",
+  "url": "https://adapt-systems.com/",
+  "logo": "https://adapt-systems.com/assets/favicon-512.png"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted', wait_for_update: 500 });
+  gtag('js', new Date());
+  gtag('config', 'G-3E4M86V6NF');
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">Strategy</p>
+          <h1 id="article-title">Enterprise Application Portfolio Rationalization: A CTO's Guide to Deciding What to Migrate</h1>
+          <div class="article-meta">
+            <span class="article-tag">Strategy</span>
+            <span class="article-date">2026-11-09</span>
+            <span class="article-reading-time">5 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <p>The average large enterprise runs somewhere between 500 and 1,000 business applications, depending on how you count. Industry research consistently finds that 25 to 40 percent of those applications are either redundant, underutilised to the point of negative ROI, or straightforward candidates for retirement. Yet most modernisation programmes treat the portfolio as a given. The question asked is "how do we migrate these systems?" rather than "which of these systems should we migrate at all?"</p>
+
+          <p>Application portfolio rationalization is the discipline of answering that second question first. Done properly, it reduces IT complexity, cuts operational overhead, and focuses migration investment on the systems where the return is highest. Done poorly — or skipped entirely — it means spending significant budget modernising applications that should have been switched off years ago.</p>
+
+          <p>This guide is for CTOs evaluating their portfolio ahead of a modernisation initiative. It won't tell you to migrate everything. That's often the wrong call.</p>
+
+          <h2>Why Most Modernisation Programmes Start Wrong</h2>
+
+          <p>The typical trigger for a portfolio review is an event: a vendor announces end of support, a platform is acquired, or a new CTO inherits a system she doesn't recognise from the asset register. Under time pressure, the instinct is to begin migrating immediately — particularly the highest-profile systems. The question of whether to migrate gets conflated with the question of how.</p>
+
+          <p>This creates several predictable problems. First, organisations migrate applications that deliver no business value, consuming budget that could have retired them cheaply instead. Second, they miss dependencies: a system that looks low-value in isolation may be a critical integration hub for three other systems that do matter. Third, they treat the portfolio as static — missing the opportunity to consolidate four overlapping tools into one before choosing a migration target.</p>
+
+          <p>The cost of this approach is real. Research tracking enterprise SaaS portfolios finds that the average large organisation has significant redundancy — multiple tools performing the same core function across different business units, often the result of acquisitions or departmental purchasing that bypassed central IT. Each redundant application carries annual licence costs, maintenance overhead, security surface area, and integration debt. The right answer for many of these is retirement, not replatforming.</p>
+
+          <h2>The Four Disposition Categories</h2>
+
+          <p>The most useful framework for portfolio rationalization groups each application into one of four dispositions. The categories themselves aren't novel — variations appear in Gartner guidance, the IT4IT reference architecture, and most enterprise architecture practices. What matters is applying them honestly rather than defaulting to "modernise" for everything.</p>
+
+          <p><strong>Retire.</strong> The application is decommissioned. This is the right call when the business function it served has been absorbed elsewhere, when the user base has dropped below a threshold that justifies ongoing maintenance, or when a newer system in the portfolio already does the same job. Retirement is often the highest-ROI decision in a portfolio review — the costs of running low-value applications are frequently invisible until someone audits them.</p>
+
+          <p><strong>Retain.</strong> The application stays as-is, without significant investment. This applies to systems that are technically healthy, adequately supported, and serve a stable, well-defined function. Not every application needs to be modernised. A twenty-year-old reporting tool that runs on a supported database, requires minimal maintenance, and produces output that users depend on may be a perfectly rational retain candidate — until something changes.</p>
+
+          <p><strong>Replatform.</strong> The application's business logic is sound, but the platform is the constraint. This is the case for applications built on stacks approaching end of support, hosted on infrastructure that can no longer be reasonably maintained, or built on proprietary low-code platforms whose licence costs have outgrown their value. Replatforming preserves the existing logic while moving it to a sustainable, maintainable target. It is faster and lower-risk than a full rebuild when the underlying business requirements are well-understood and stable.</p>
+
+          <p><strong>Rebuild.</strong> The application's business logic is genuinely valuable — it encodes meaningful process knowledge or competitive differentiation — but the codebase itself is too degraded to salvage incrementally. Rebuilds are higher effort and higher risk than replatforming, and they should be reserved for systems where the logic is irreplaceable and the technical debt is severe enough that incremental improvement would cost more than a clean start.</p>
+
+          <h2>How to Score Your Portfolio</h2>
+
+          <p>Disposition decisions require data. The most useful scoring models evaluate each application across three dimensions, then map the results to disposition options.</p>
+
+          <p><strong>Business value.</strong> How much does this application contribute to revenue, operational efficiency, or strategic capability? Useful proxies include: direct revenue dependency, number of active users, number of business processes that depend on it, and whether it encodes any proprietary business logic that isn't replicated elsewhere. High business value means the application deserves investment; low business value opens the door to retirement or replacement with commodity tooling.</p>
+
+          <p><strong>Technical health.</strong> How difficult and risky is the application to maintain? Indicators include the age and supportability of the underlying stack, the size and quality of the codebase relative to its function, the frequency and severity of incidents, the availability of internal skills to maintain it, and whether the vendor still provides support. Poor technical health raises the cost of a retain decision over time and increases the likelihood of a forced migration under pressure.</p>
+
+          <p><strong>Total cost.</strong> What does this application actually cost to run? Licence fees are visible; the costs of bespoke integrations, manual workarounds, security patching, and incident remediation often aren't. Organisations consistently undercount the cost of their existing estate, which makes retirement decisions look less attractive than they are. When you include the full operational burden, many marginal retain decisions flip to retire.</p>
+
+          <p>The output of this scoring exercise is a portfolio map: applications plotted by business value and technical health, with cost as a third dimension. High-value, low-health applications are replatform or rebuild candidates. Low-value, low-health applications are retirement candidates. High-value, high-health applications are retain candidates, at least for now. The map gives leadership a shared view of the portfolio that makes it easier to have honest conversations about investment priorities.</p>
+
+          <div class="article-cta-inline">
+            <h3>Not sure where to start with your portfolio?</h3>
+            <p>Adapt's Replatforming Audit covers the technical assessment you need to make confident disposition decisions — fixed price, four weeks, no commitment beyond the audit.</p>
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a discovery call</a>
+          </div>
+
+          <h2>Common Rationalization Mistakes</h2>
+
+          <p>Even organisations that run a formal portfolio review make predictable errors that undermine the outcome.</p>
+
+          <p><strong>Trying to rationalize everything at once.</strong> Portfolio reviews that attempt to cover 800 applications in a single exercise tend to collapse under their own weight. The data gathering takes longer than expected, stakeholder alignment becomes unwieldy, and the initiative stalls before any decisions are made. A more effective approach is to tier the portfolio — prioritise the highest-cost, highest-risk, and most strategically significant systems — and work through those first.</p>
+
+          <p><strong>Letting vendor relationships drive decisions.</strong> Enterprise vendors are skilled at making renewal conversations feel like strategy conversations. A platform renewal meeting is not a portfolio review. The fact that a vendor is willing to offer better terms to retain the account is not evidence that the application delivers business value at that price.</p>
+
+          <p><strong>Confusing usage with value.</strong> High-use applications are not automatically high-value. An internal reporting system that generates thousands of views per month may be producing low-quality output that nobody acts on. User counts tell you about adoption; they don't tell you about business impact. Where possible, trace usage back to decisions or outcomes that the business cares about.</p>
+
+          <p><strong>Undervaluing retirement.</strong> The tendency in most organisations is to migrate rather than retire, even when retirement is the cleaner option. This is partly organisational: the stakeholders who own an application resist its decommissioning, and there is no obvious constituency for switching things off. CTOs who want to rationalise their portfolio need to make the financial case for retirement explicit — and they need executive backing to act on it over local objections.</p>
+
+          <h2>Building a Migration Roadmap That Survives Budget Cycles</h2>
+
+          <p>A portfolio rationalization exercise is most valuable when it produces a roadmap that can actually be funded and executed, not just a prioritised list that sits in a slide deck.</p>
+
+          <p>Effective roadmaps have a few characteristics in common. They sequence quick wins first — retirements and straightforward replatforms that return cost savings early and demonstrate that the programme is delivering. They link every migration decision to a financial outcome, expressed in terms that finance and the board can evaluate: licence cost eliminated, headcount freed, infrastructure retired, incident costs reduced. And they are phased to avoid big-bang risk: a programme that migrates 200 applications simultaneously is a programme that will fail.</p>
+
+          <p>For replatforming and rebuild projects specifically, starting with a structured technical assessment is the right move before committing to delivery. The <a href="/#process">Replatforming Audit</a> produces a written exit plan, a target architecture, and a fixed-price delivery quote — enough to take to a board with confidence. That's a different proposition from a traditional SI engagement that runs a six-month discovery phase before anyone commits to anything.</p>
+
+          <p>The goal of portfolio rationalization is not to migrate everything. It is to invest migration effort where the return is highest, retire what isn't worth saving, and build a programme the organisation can actually execute. That starts with an honest assessment of what you have — which is harder than it sounds, but considerably cheaper than the alternative. See also our <a href="/blog/replatforming-decision-matrix">replatforming decision matrix</a> for a framework that sits one level below the portfolio view, evaluating individual systems once you've decided they're worth migrating, and our guide to <a href="/blog/legacy-migration-business-case">building the business case</a> for board approval. See also our guide to <a href="/blog/legacy-migration-risks">legacy migration risks and how to avoid them</a> for the five failure modes that derail projects after the portfolio decision is made.</p>
+
+          <p>For organisations running legacy platforms — OutSystems, Oracle Forms, proprietary stacks — the <a href="/">Adapt Systems approach</a> is designed for exactly the replatform and rebuild quadrant of your portfolio map: AI-assisted factory delivery, fixed-price engagements, and phased rollout that avoids the big-bang cutover. If your portfolio review identifies candidates in that quadrant, we're worth a conversation.</p>
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

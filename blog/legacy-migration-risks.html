@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legacy Migration Risks: How to Avoid the 5 Most Common Failures | Adapt Systems Blog</title>
+  <meta name="description" content="Three-quarters of legacy migration projects fail. These 5 patterns explain why&mdash;and what distinguishes the engagements that avoid them." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/legacy-migration-risks" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Legacy Migration Risks: How to Avoid the 5 Most Common Failures | Adapt Systems" />
+  <meta property="og:description" content="Three-quarters of legacy migration projects fail. These 5 patterns explain why&mdash;and what distinguishes the engagements that avoid them." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/legacy-migration-risks" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero { padding: 96px 0 48px; }
+    .article-hero h1 { max-width: 24ch; font-size: clamp(2rem, 4vw, 3rem); }
+    .article-meta { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+    .article-tag { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: var(--radius-pill); }
+    .article-date { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-reading-time { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-body { max-width: 720px; margin: 0 auto; padding: 48px 0 96px; }
+    .article-body h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 48px 0 16px; color: var(--ink); }
+    .article-body h3 { font-size: 1.125rem; font-weight: 600; margin: 32px 0 12px; color: var(--ink); }
+    .article-body p { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; }
+    .article-body ul, .article-body ol { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; padding-left: 24px; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .article-body a:hover { color: var(--accent-ink); }
+    .article-body blockquote { border-left: 3px solid var(--accent); margin: 32px 0; padding: 16px 24px; background: var(--surface-alt); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .article-body blockquote p { margin: 0; color: var(--ink); font-style: italic; }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-cta-inline { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin: 48px 0; text-align: center; }
+    .article-cta-inline h3 { margin: 0 0 8px; color: var(--ink); }
+    .article-cta-inline p { color: var(--ink-2); margin: 0 0 20px; font-size: 0.9375rem; }
+    .article-nav { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-nav a { color: var(--accent); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+    .article-nav a:hover { color: var(--accent-ink); }
+    @media (max-width: 980px) { .article-hero { padding: 64px 0 32px; } .article-body { padding: 32px 0 64px; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adapt Systems",
+  "url": "https://adapt-systems.com/",
+  "logo": "https://adapt-systems.com/assets/favicon-512.png"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted", wait_for_update: 500 });
+  gtag("js", new Date());
+  gtag("config", "G-3E4M86V6NF");
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">Risk Management</p>
+          <h1 id="article-title">Legacy Migration Risks: How to Avoid the 5 Most Common Failures</h1>
+          <div class="article-meta">
+            <span class="article-tag">Strategy</span>
+            <span class="article-date">2026-11-16</span>
+            <span class="article-reading-time">6 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <!-- ARTICLE_CONTENT_START -->
+
+          <p>Three-quarters of organisations fail to complete legacy system modernisations. That figure comes up repeatedly across industry surveys&mdash;McKinsey, Gartner, and practitioner research all land in the same range. And it is not because the technology does not work. The failures follow remarkably consistent patterns. The same mistakes appear in post-mortems for stalled OutSystems exits, abandoned Oracle Forms rewrites, and derailed ERP modernisation programmes. If you can identify the patterns before you start, you can avoid the traps that catch most projects.</p>
+
+          <p>This is not a list of abstract risks. Each of the five failures below represents a specific decision point where projects diverge&mdash;one path toward delivery, one toward the kind of budget overrun or indefinite stall that gets written up as a cautionary tale.</p>
+
+          <h2>Failure 1: The Big-Bang Cutover</h2>
+
+          <p>The appeal of a big-bang cutover is obvious: one clean moment where the old system goes dark and the new one takes over. It is easier to explain to leadership, easier to plan for in terms of data migration timing, and&mdash;on paper&mdash;simpler to execute than a phased rollout. In practice, it concentrates every integration risk, every data quality issue, and every user adoption problem into a single point of failure.</p>
+
+          <p>Big-bang projects fail for predictable reasons. The new system almost always has gaps that were invisible during development but become apparent the moment real users run real transactions. Edge cases that never appeared in testing surface immediately in production. The team has no fallback: the old system is gone, and rollback means weeks of downtime. The cost of a failed big-bang cutover is not just the project&mdash;it is the operational disruption, the emergency patching sprint, and the confidence damage that follows.</p>
+
+          <p>The alternative is phased delivery: migrating one functional area, one user group, or one business unit at a time, with the legacy system running in parallel until confidence is established at each stage. Phased delivery means more complexity in the transition architecture&mdash;you need data synchronisation between old and new systems during the overlap period&mdash;but it means no single point of catastrophic failure. Problems surface in a contained scope where they can be fixed without taking down the whole organisation.</p>
+
+          <h2>Failure 2: Feature Parity Obsession</h2>
+
+          <p>Legacy systems accumulate decades of features, workarounds, and undocumented behaviours. Many of those features are unused; some exist because a problem was solved the wrong way in 2004 and nobody has touched it since. When a migration project commits to reproducing every feature of the legacy system in the new one, it inherits every technical debt decision the legacy system ever made&mdash;and it creates enormous scope that is impossible to manage.</p>
+
+          <p>Feature parity obsession is a scope problem that masquerades as a quality requirement. The logic sounds reasonable: "we cannot go live until we match what the old system does." But in practice, it means the project scope never stabilises. Every user group has features they cannot live without. Every business analyst can point to a workflow that must be preserved. The project grows to accommodate all of them, timelines slip, and the original launch date becomes a relic.</p>
+
+          <p>The discipline that breaks this pattern is behavioural scope definition: documenting what outputs the system must produce for which inputs, then distinguishing between those outputs that are business requirements and those that are legacy artefacts. A financial calculation must be reproduced exactly. A specific UI layout that one department happens to prefer does not. Separating these two categories&mdash;explicitly, in the scope document&mdash;is the work that enables a migration to stay on schedule.</p>
+
+          <h2>Failure 3: Underestimating Data Migration</h2>
+
+          <p>Application teams systematically underestimate data migration. This is so consistent that it has become a clich&eacute; in the industry&mdash;but projects still repeat the mistake. The assumption is that migrating data is a downstream task, something to be handled near the end of the project once the application is built. The reality is that data migration is often the hardest part of the entire engagement, and discovering that at the end of a project is catastrophically expensive.</p>
+
+          <p>Legacy databases contain decades of accumulated problems: null values in fields that the new schema requires to be non-null, inconsistent encoding across records, referential integrity violations that the old application tolerated silently, data formats that were never formally documented. A thirty-year-old manufacturing system might have product codes in seventeen different formats because each of three acquisitions used a different convention. Normalising that data before the new application goes live is not a data task&mdash;it is a business process task that requires subject-matter experts, business sign-off, and time.</p>
+
+          <p>The projects that handle this well start data profiling and cleansing in parallel with application development, not after it. They treat data migration as a first-class workstream with its own timeline, its own testing protocol, and its own definition of done. They run migration rehearsals&mdash;full dry runs against production data volumes&mdash;long before the go-live date, so there are no surprises about timing or data quality on the day.</p>
+
+          <!-- CTA inline after 3rd section -->
+          <div class="article-cta-inline">
+            <h3>Worried about scope, data quality, or partner credibility?</h3>
+            <p>The Adapt Replatforming Audit addresses all three before you commit to a full engagement. It is fixed price and takes 4 weeks.</p>
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a discovery call</a>
+          </div>
+
+          <h2>Failure 4: No Equivalence Testing</h2>
+
+          <p>How do you know the new system works like the old one? The obvious answer is "testing." But testing a replatformed application is fundamentally different from testing a greenfield one. You are not testing whether the application does what the spec says&mdash;you are testing whether the application produces the same behaviour as a system that has been running in production for fifteen years. Those are different problems, and the second one is harder.</p>
+
+          <p>Many projects approach this with manual testing by business users: "have people try it and see if anything feels wrong." This is better than nothing, but it is not systematic. Manual testing will catch obvious problems. It will not catch the stored procedure that handles a specific tax calculation edge case correctly in the old system but slightly differently in the new one. That kind of discrepancy will surface six months after go-live when a customer queries an invoice.</p>
+
+          <p>Rigorous equivalence testing requires capturing expected outputs from the legacy system&mdash;at scale, covering the realistic range of inputs the application processes&mdash;and then verifying that the new system produces the same outputs for the same inputs. This is a testing discipline that has to be built into the project from the start. It requires logging real transactions in the legacy system, building a test harness that can run both systems against the same inputs, and tracking discrepancies systematically. It is not cheap. But the alternative&mdash;discovering production defects post-launch&mdash;is more expensive by an order of magnitude.</p>
+
+          <h2>Failure 5: Underestimating Change Management</h2>
+
+          <p>A migration project that succeeds technically can still fail in production if users do not adopt the new system. This sounds obvious, but it is consistently the failure mode that technical teams are least prepared for. The people who have been running the legacy system for a decade are not simply users to be retrained&mdash;they are the institutional memory of the system's real behaviour, and they will notice every difference between the old application and the new one, including differences that were intentional.</p>
+
+          <p>Change management problems compound when the team supporting the legacy system feels excluded from the migration project. That team has domain knowledge the technical team needs: they know which features are actually used, which edge cases cause problems, which workarounds exist and why. Projects that treat the legacy support team as an obstacle to be managed, rather than a resource to be engaged, lose access to that knowledge&mdash;and usually pay for it later.</p>
+
+          <p>Effective change management for a migration is not primarily a training programme. It is a stakeholder engagement process that starts early, is explicit about what will change and what will stay the same, and creates channels for users to surface problems before they become production incidents. The projects that do this well involve business users in testing from the beginning, create clear escalation paths for problems found during parallel running, and treat the go-live as the beginning of a stabilisation period rather than the end of the project.</p>
+
+          <h2>What the Successful Engagements Have in Common</h2>
+
+          <p>Across the five failure modes, there is a common thread: each one is a consequence of scope and risk decisions made early that become impossible to unwind later. Big-bang cutovers are decided in the initial project design. Feature parity obsession is set in the requirements phase. Data migration underestimation happens during scoping. Equivalence testing is an architectural decision. Change management is a resourcing decision. By the time these problems surface in execution, the project has already been constrained by the choices that created them.</p>
+
+          <p>The projects that avoid these failures share a few structural characteristics. They start with a thorough assessment that surfaces complexity before it surprises anyone. They design for phased delivery from the beginning. They treat data migration as a parallel workstream, not an afterthought. They build equivalence testing into the architecture rather than bolting it on. And they engage business stakeholders throughout, not just at go-live.</p>
+
+          <p>If you are evaluating migration options for a legacy system, the <a href="/">Adapt Replatforming Audit</a> is designed to surface these risks before you commit to a full engagement. See also our guide to <a href="/blog/evaluating-replatforming-partner">evaluating replatforming partners</a>&mdash;including the specific questions that separate vendors who have dealt with these failure modes from those who have not&mdash;and the <a href="/blog/replatforming-decision-matrix">replatforming decision matrix</a> for thinking through which applications are worth migrating and which are not.</p>
+
+          <!-- ARTICLE_CONTENT_END -->
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -88,19 +88,19 @@ Articles are picked in priority order (P0 first). When published, move the entry
   - Target keyword: `low code hidden costs`, `low code disadvantages`
   - Angle: Balanced analysis. Low-code has real benefits — but the costs compound. Adapt helps when the math flips.
 
-- [ ] **Enterprise Application Portfolio Rationalization: A CTO's Guide to Deciding What to Migrate**
+- [x] **Enterprise Application Portfolio Rationalization: A CTO's Guide to Deciding What to Migrate**
   - Target keyword: `application portfolio rationalization`, `application modernization roadmap`
   - Angle: Not everything needs to move. Framework for triage: retire, retain, replatform, rebuild.
 
-- [ ] **ServiceNow vs Custom Development: When Does It Make Sense to Build Instead of Buy?**
+- [x] **ServiceNow vs Custom Development: When Does It Make Sense to Build Instead of Buy?**
   - Target keyword: `servicenow alternative`, `servicenow vs custom`
   - Angle: Platform-as-a-service can become its own lock-in. When does custom make more sense?
 
-- [ ] **How to Evaluate a Replatforming Partner: 10 Questions CTOs Should Ask**
+- [x] **How to Evaluate a Replatforming Partner: 10 Questions CTOs Should Ask**
   - Target keyword: `replatforming partner`, `migration vendor evaluation`
   - Angle: Buyer's guide. Position Adapt's approach (audit first, fixed price, phased) as the gold standard.
 
-- [ ] **Legacy Migration Risks: How to Avoid the 5 Most Common Failures**
+- [x] **Legacy Migration Risks: How to Avoid the 5 Most Common Failures**
   - Target keyword: `legacy migration risks`, `application migration failures`
   - Angle: Pattern-match from real engagements (anonymized). Big-bang cutover, feature-parity obsession, ignoring data migration, no equivalence testing, underestimating change management.
 
@@ -127,3 +127,6 @@ Articles are picked in priority order (P0 first). When published, move the entry
 - [x] **How We Use AI to Parse Legacy Codebases (Without Hallucinating Business Logic)** — published 2026-10-26, slug: /blog/ai-legacy-code-migration
 - [x] **OutSystems ODC Migration: What Every Customer Needs to Know** — published 2026-11-02, slug: /blog/outsystems-odc-migration
 - [x] **The Hidden Costs of Low-Code: Licensing, Lock-In, and the Talent Tax** — published 2026-11-02, slug: /blog/low-code-hidden-costs
+
+- [x] **Enterprise Application Portfolio Rationalization: A CTO's Guide to Deciding What to Migrate** — published 2026-11-09, slug: /blog/application-portfolio-rationalization
+- [x] **ServiceNow vs Custom Development: When Does It Make Sense to Build Instead of Buy?** — published 2026-11-09, slug: /blog/servicenow-vs-custom-development

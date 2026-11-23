@@ -6,6 +6,23 @@ Articles are picked in priority order (P0 first). When published, move the entry
 
 ## Queue
 
+### P00 — Growth Lab experiment AD-06: migration-pair pages (added 17 Nov 2026 — pick these before anything else)
+
+> Experiment AD-06 (registry: `02 - Areas/Sales & Marketing/Growth Lab/experiments.json` in Pedro's vault). Hypothesis: one deep page per migration pair, with a worked per-screen effort/cost table, outranks generic blog posts and gets cited by AI answers. Control = the regular blog posts published in the same window. Each page MUST: target one "X to Y migration" query; include a "what moves automatically / what needs a human" table; an effort table per screen complexity tier (S/M/L/XL) with ranges, not promises; a short FAQ; a CTA to /replatforming-audit with `?utm_campaign=AD-06`. Clean-room wording only: work from client-owned inputs (schema, source code, PL/SQL, API contracts, screen recordings, official exports) — never "reverse engineering" and never parsing OML/FMB/proprietary model files. Tone on OutSystems: these are migrations TO OutSystems or inside the OutSystems estate — no anti-vendor framing.
+
+- [x] **Mendix to OutSystems Migration: What Moves Automatically and What Doesn't**
+  - Target keyword: `mendix to outsystems`, `mendix to outsystems migration`, `migrate mendix app`
+  - Angle: our only proven public capability (automatic Mendix→OutSystems conversion). Unclaimed in search.
+- [ ] **OutSystems Traditional Web to Reactive: A Screen-by-Screen Migration Guide**
+  - Target keyword: `outsystems traditional to reactive`, `traditional web to reactive migration`
+  - Angle: the official Conversion Kit does not cover Traditional apps — fill the gap, help the ecosystem.
+- [ ] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps**
+  - Target keyword: `outsystems odc data migration`, `o11 to odc migration`
+  - Angle: the Conversion Kit has no data migration; explain the data path and effort.
+- [ ] **ASP.NET Web Forms to OutSystems 11: From Source Code to a Running App**
+  - Target keyword: `asp.net web forms migration`, `web forms to low code`, `web forms to outsystems`
+  - Angle: real measured scope example (anonymised public-sector app: 129 pages, ~110K LOC, 0 stored procedures) — no client name.
+
 ### P0 — High intent, direct commercial relevance
 
 - [x] **The True Cost of Staying on OutSystems: A 5-Year TCO Analysis**
@@ -130,3 +147,4 @@ Articles are picked in priority order (P0 first). When published, move the entry
 
 - [x] **Enterprise Application Portfolio Rationalization: A CTO's Guide to Deciding What to Migrate** — published 2026-11-09, slug: /blog/application-portfolio-rationalization
 - [x] **ServiceNow vs Custom Development: When Does It Make Sense to Build Instead of Buy?** — published 2026-11-09, slug: /blog/servicenow-vs-custom-development
+- [x] **Mendix to OutSystems Migration: What Moves Automatically and What Doesn't** — published 2026-11-23, slug: /blog/mendix-to-outsystems-migration

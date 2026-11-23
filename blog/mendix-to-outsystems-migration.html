@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mendix to OutSystems Migration: What Moves Automatically and What Doesn't | Adapt Systems Blog</title>
+  <meta name="description" content="Planning a Mendix to OutSystems migration? Learn exactly what transfers automatically, what needs manual work, and how to estimate effort by screen complexity." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/mendix-to-outsystems-migration" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Mendix to OutSystems Migration: What Moves Automatically and What Doesn't | Adapt Systems" />
+  <meta property="og:description" content="Planning a Mendix to OutSystems migration? Learn exactly what transfers automatically, what needs manual work, and how to estimate effort by screen complexity." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/mendix-to-outsystems-migration" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero {
+      padding: 96px 0 48px;
+    }
+    .article-hero h1 {
+      max-width: 24ch;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .article-tag {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .article-date {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .article-reading-time {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 0 96px;
+    }
+    .article-body h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 48px 0 16px;
+      color: var(--ink);
+    }
+    .article-body h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: var(--ink);
+    }
+    .article-body p {
+      color: var(--ink-2);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+    .article-body ul, .article-body ol {
+      color: var(--ink-2);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      margin: 0 0 20px;
+      padding-left: 24px;
+    }
+    .article-body li {
+      margin-bottom: 8px;
+    }
+    .article-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .article-body a:hover {
+      color: var(--accent-ink);
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 32px 0;
+      padding: 16px 24px;
+      background: var(--surface-alt);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .article-body blockquote p {
+      margin: 0;
+      color: var(--ink);
+      font-style: italic;
+    }
+    .article-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .article-cta-inline {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin: 48px 0;
+      text-align: center;
+    }
+    .article-cta-inline h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .article-cta-inline p {
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      font-size: 0.9375rem;
+    }
+
+    .article-nav {
+      border-top: 1px solid var(--line);
+      padding-top: 32px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .article-nav a:hover {
+      color: var(--accent-ink);
+    }
+
+    /* Migration tables */
+    .migration-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 0.9375rem;
+    }
+    .migration-table th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--line);
+      font-size: 0.875rem;
+    }
+    .migration-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .migration-table tr:last-child td {
+      border-bottom: none;
+    }
+    .migration-table tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+    .badge-auto {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-human {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-partial {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .faq-item {
+      border-top: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    @media (max-width: 980px) {
+      .article-hero { padding: 64px 0 32px; }
+      .article-body { padding: 32px 0 64px; }
+      .migration-table { font-size: 0.875rem; }
+      .migration-table th, .migration-table td { padding: 10px 12px; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adapt Systems",
+  "url": "https://adapt-systems.com/",
+  "logo": "https://adapt-systems.com/assets/favicon-512.png"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-3E4M86V6NF');
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">Mendix Migration</p>
+          <h1 id="article-title">Mendix to OutSystems Migration: What Moves Automatically and What Doesn't</h1>
+          <div class="article-meta">
+            <span class="article-tag">OutSystems</span>
+            <span class="article-date">2026-11-23</span>
+            <span class="article-reading-time">6 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <!-- ARTICLE_CONTENT_START -->
+
+          <p>When a Mendix application reaches the limits of its platform — whether due to licensing cost, performance ceilings, or strategic consolidation onto OutSystems — the first question every technical lead asks is the same: <em>how much of this can we reuse?</em> The honest answer is nuanced. Some artefacts translate cleanly. Others require careful human judgment. And a small number must be rebuilt from scratch because the concepts simply don't map across platforms.</p>
+
+          <p>This guide breaks down the migration surface layer by layer, based on what Adapt's AI-assisted factory actually processes during engagements: database schemas and data, documented API contracts, source code, and behavioural walkthroughs of the running application. We don't guess — we work from what you can hand us. Here is what that process surfaces.</p>
+
+          <h2>Why Teams Move from Mendix to OutSystems</h2>
+
+          <p>Mendix and OutSystems are both enterprise low-code platforms, so the migration story is less about escaping a burning platform and more about strategic alignment. The common triggers Adapt sees are:</p>
+
+          <ul>
+            <li><strong>OutSystems already in the estate.</strong> The enterprise has standardised on OutSystems for its core transaction systems and wants to consolidate. Running two enterprise low-code licences is expensive; the Mendix apps are smaller satellite applications that belong on the same platform as the rest.</li>
+            <li><strong>Mendix pricing changes after Siemens acquisition.</strong> Several organisations reported significant licence cost increases after the Siemens acquisition, particularly for large-user deployments. OutSystems often wins the renegotiation.</li>
+            <li><strong>Performance on high-volume reactive flows.</strong> OutSystems Reactive Web applications handle client-side complexity differently from Mendix's widget model, and some teams find OutSystems more predictable at high screen counts or complex grid views.</li>
+            <li><strong>Talent supply.</strong> OutSystems has a larger certified-developer pool in some markets, which matters for resourcing at scale.</li>
+          </ul>
+
+          <p>None of these are reasons to migrate lightly. If your Mendix application is stable, well-staffed, and within its performance envelope, there is no migration that earns itself. The case only holds when the total cost of staying — licence, talent, and integration friction — exceeds the cost of a well-scoped migration.</p>
+
+          <h2>How the Two Architectures Relate</h2>
+
+          <p>Before you can estimate a migration, you need a mental model of which Mendix concepts map to which OutSystems concepts. The platforms share a similar philosophy — visual modelling of data, logic, and UI — but they use different vocabulary and different internal structures.</p>
+
+          <table class="migration-table" aria-label="Mendix to OutSystems concept mapping">
+            <thead>
+              <tr>
+                <th>Mendix concept</th>
+                <th>OutSystems equivalent</th>
+                <th>Mapping fidelity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Domain Model</strong> (entities, attributes, associations)</td>
+                <td>Entity diagram + Attributes + References in Data Layer</td>
+                <td><span class="badge-auto">High</span></td>
+              </tr>
+              <tr>
+                <td><strong>Microflow</strong> (server-side logic)</td>
+                <td>Server Action / Service Action</td>
+                <td><span class="badge-partial">Medium</span></td>
+              </tr>
+              <tr>
+                <td><strong>Nanoflow</strong> (client-side logic, runs in browser/app)</td>
+                <td>Client Action</td>
+                <td><span class="badge-partial">Medium</span></td>
+              </tr>
+              <tr>
+                <td><strong>Page</strong> (UI screen, layout, widgets)</td>
+                <td>Screen + Blocks + UI Patterns</td>
+                <td><span class="badge-human">Variable</span></td>
+              </tr>
+              <tr>
+                <td><strong>Module</strong> (organisational unit, encapsulates domain + logic)</td>
+                <td>Application or Module (in O11) / Service (in ODC)</td>
+                <td><span class="badge-partial">Medium</span></td>
+              </tr>
+              <tr>
+                <td><strong>Scheduled Event</strong></td>
+                <td>Timer</td>
+                <td><span class="badge-auto">High</span></td>
+              </tr>
+              <tr>
+                <td><strong>REST / SOAP Integration</strong> (consumed API)</td>
+                <td>REST API Consume / SOAP Web Service Consume</td>
+                <td><span class="badge-auto">High</span></td>
+              </tr>
+              <tr>
+                <td><strong>REST / SOAP Integration</strong> (exposed API)</td>
+                <td>REST API Expose / SOAP Web Service Expose</td>
+                <td><span class="badge-auto">High</span></td>
+              </tr>
+              <tr>
+                <td><strong>Security Roles</strong> (module roles, user roles)</td>
+                <td>Roles + User Groups in Users module</td>
+                <td><span class="badge-partial">Medium</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mendix Marketplace component</strong></td>
+                <td>OutSystems Forge component (or custom build)</td>
+                <td><span class="badge-human">Manual</span></td>
+              </tr>
+              <tr>
+                <td><strong>Custom widget</strong> (React-based)</td>
+                <td>OutSystems UI Block / Reactive widget (custom JS)</td>
+                <td><span class="badge-human">Manual</span></td>
+              </tr>
+              <tr>
+                <td><strong>Offline profile / sync</strong></td>
+                <td>OutSystems Mobile offline data sync</td>
+                <td><span class="badge-human">Manual</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>What Moves Automatically and What Doesn't</h2>
+
+          <p>Adapt's factory works from client-owned inputs: exported database schemas and data, API contract documentation (Swagger/OpenAPI specs or manually documented endpoints), source code where available, and recorded or observed application behaviour. The table below reflects what the factory can generate with high confidence versus what requires a senior architect to design and validate.</p>
+
+          <table class="migration-table" aria-label="What moves automatically vs manually in Mendix to OutSystems migration">
+            <thead>
+              <tr>
+                <th style="width:35%">Artefact</th>
+                <th style="width:20%">Outcome</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Database schema</strong> (tables, columns, indexes, foreign keys)</td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Entities and attributes are generated from the schema export. Associations are derived from foreign key relationships and confirmed against domain model documentation.</td>
+              </tr>
+              <tr>
+                <td><strong>Existing data</strong> (ETL to new schema)</td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Direct column-to-column mapping where schemas align. Transformation rules required for type mismatches or flattened hierarchies.</td>
+              </tr>
+              <tr>
+                <td><strong>REST API contracts</strong> (consumed)</td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>OutSystems REST API consume modules are generated from Swagger/OpenAPI specs or documented contract sheets. Authentication adapters (OAuth2, API key) are generated from documented config.</td>
+              </tr>
+              <tr>
+                <td><strong>REST API contracts</strong> (exposed)</td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Exposed REST services are rebuilt to match the documented API contract. Existing clients see no change in behaviour.</td>
+              </tr>
+              <tr>
+                <td><strong>Microflow logic</strong> (documented or readable)</td>
+                <td><span class="badge-partial">Assisted</span></td>
+                <td>Business rules documented in process specs or readable from code are translated to Server Actions. Validation logic, calculation rules, and simple CRUD flows convert well. Complex branching with undocumented side-effects needs human review.</td>
+              </tr>
+              <tr>
+                <td><strong>Scheduled events</strong></td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Timer name, schedule, and target action are mapped directly. The business logic of the target action follows microflow translation rules above.</td>
+              </tr>
+              <tr>
+                <td><strong>Simple and medium pages</strong> (list, detail, form)</td>
+                <td><span class="badge-partial">Assisted</span></td>
+                <td>Standard list/detail/form patterns are rebuilt using OutSystems UI patterns. Layouts and data bindings are generated; visual fidelity is validated against screen recordings or walkthroughs.</td>
+              </tr>
+              <tr>
+                <td><strong>Security role definitions</strong></td>
+                <td><span class="badge-partial">Assisted</span></td>
+                <td>Role names and high-level access rules (read/write/execute per entity and screen) are migrated. Fine-grained row-level security rules require manual mapping.</td>
+              </tr>
+              <tr>
+                <td><strong>Nanoflows with standard widget interactions</strong></td>
+                <td><span class="badge-partial">Assisted</span></td>
+                <td>Client Actions are generated for nanoflows that drive standard UI state changes. Nanoflows that call browser APIs directly (file download, clipboard, geolocation) require custom JS interop in OutSystems.</td>
+              </tr>
+              <tr>
+                <td><strong>Mendix Marketplace components</strong></td>
+                <td><span class="badge-human">Manual</span></td>
+                <td>Each third-party component must be matched to an OutSystems Forge equivalent or rebuilt as a custom UI block. Adapt catalogues all Marketplace dependencies during the audit phase and identifies substitutes before development begins.</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Mendix widgets</strong> (React-based)</td>
+                <td><span class="badge-human">Manual</span></td>
+                <td>Custom widgets have no direct OutSystems equivalent. The widget's behaviour is captured from observed application behaviour, then rebuilt as an OutSystems Reactive widget with equivalent JavaScript.</td>
+              </tr>
+              <tr>
+                <td><strong>Offline / native mobile sync</strong></td>
+                <td><span class="badge-human">Manual</span></td>
+                <td>Mendix's offline sync profile has different semantics from OutSystems Mobile. Sync strategy must be redesigned by a senior architect.</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-tenant data isolation</strong></td>
+                <td><span class="badge-human">Manual</span></td>
+                <td>If the Mendix app uses module-level multi-tenancy, the isolation approach must be explicitly redesigned for OutSystems — the patterns are not equivalent.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Effort by Screen Complexity: The Four Tiers</h2>
+
+          <p>Migration effort scales with screen complexity more than with any other single variable. Adapt uses four tiers — S, M, L, XL — calibrated to the patterns we see in Mendix-to-OutSystems engagements. These are ranges, not fixed quotes; the actual figure depends on data model complexity, integration count, and test coverage requirements.</p>
+
+          <table class="migration-table" aria-label="Screen complexity tiers and effort estimates">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>What it covers</th>
+                <th>Typical examples</th>
+                <th>Effort range (days per screen)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S — Simple</strong></td>
+                <td>Single-entity list or detail view, read-only or single-step create/edit, no custom widgets, standard OutSystems UI pattern applies directly.</td>
+                <td>Employee directory, product catalogue, static report view, simple approval form</td>
+                <td>1.5 – 3 days</td>
+              </tr>
+              <tr>
+                <td><strong>M — Medium</strong></td>
+                <td>Multi-entity views, inline validation logic, 1–2 integrations called on user action, standard navigation with conditional display, Marketplace component replaced by Forge equivalent.</td>
+                <td>Order entry form, customer profile with history tab, case detail with status transitions, search-and-filter list</td>
+                <td>3 – 7 days</td>
+              </tr>
+              <tr>
+                <td><strong>L — Large</strong></td>
+                <td>Complex aggregations or computed fields, 3+ integrations, custom widget rebuilt as OutSystems reactive block, offline capability, non-trivial role-based conditional rendering.</td>
+                <td>Dashboard with live KPIs, procurement workflow with approval chain, field-service mobile screen with offline sync, complex grid with inline editing</td>
+                <td>7 – 15 days</td>
+              </tr>
+              <tr>
+                <td><strong>XL — Extra Large</strong></td>
+                <td>Multi-screen business flows treated as one unit (wizard, guided process), embedded analytics or chart component, significant custom JS, multi-tenant display logic, screen acts as a mini-application.</td>
+                <td>Multi-step onboarding wizard, financial modelling screen with embedded charts, complex configurator, admin console for tenant management</td>
+                <td>15 – 30 days</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>A typical Mendix-to-OutSystems migration involves predominantly S and M screens (60–70% of the screen count in most enterprise applications), with L screens representing 20–30% and XL screens a small but disproportionately effort-heavy tail. The audit phase produces a per-screen complexity classification so the total effort range is known before development begins.</p>
+
+          <!-- Inline CTA — AD-06 -->
+          <div class="article-cta-inline">
+            <h3>Want a per-screen complexity breakdown for your application?</h3>
+            <p>The Replatforming Audit classifies every screen in your Mendix application and produces a written effort range, target architecture, and fixed-price proposal for the migration. 4 weeks, fixed price, no commitment beyond the audit.</p>
+            <a class="btn" href="/replatforming-audit?utm_campaign=AD-06">Get the Migration Audit</a>
+          </div>
+
+          <h2>How the Migration Process Works</h2>
+
+          <p>Adapt's factory is built around the principle that a good migration should never depend on access to a vendor's proprietary model files. We work entirely from client-owned inputs: your database schema and production data export, your API contracts (Swagger specs, documented service interfaces, internal API wikis), your business logic documentation (specs, process flows, test cases), and recordings or live walkthroughs of the application's behaviour.</p>
+
+          <p>This approach has three practical advantages. First, it means the migration is not blocked by platform access or vendor cooperation. Second, it produces an independent verified build — OutSystems code that is wholly yours — with no residual dependency on Mendix tooling. Third, because the target is validated against observed behaviour rather than modelled assumptions, the equivalence testing is structural and auditable.</p>
+
+          <p>The sequence for a Mendix to OutSystems engagement is:</p>
+
+          <ol>
+            <li><strong>Discovery and audit (weeks 1–4):</strong> Adapt reviews the input artefacts, classifies every screen and integration, identifies Marketplace dependencies, and produces the effort range and target architecture. This is the fixed-price audit referenced above.</li>
+            <li><strong>Factory phase (variable by scope):</strong> The factory generates entities, Server Actions, and standard screens in bulk. Senior architects handle the L and XL screens, Marketplace substitutions, and any custom widget rebuilds. Each module is verified against documented or observed behaviour before handover.</li>
+            <li><strong>Phased cutover:</strong> Modules are handed over and deployed incrementally. There is no big-bang cutover day. The old Mendix instance runs in parallel until equivalence is confirmed per module.</li>
+            <li><strong>Handover:</strong> You receive fully documented OutSystems code, your team. No lock-in to Adapt, no ongoing dependency.</li>
+          </ol>
+
+          <p>For teams already familiar with OutSystems, we find the most valuable part of the engagement is the audit: the per-screen complexity classification and the dependency map of Marketplace components tells you exactly where the risk and cost are concentrated before you commit to development.</p>
+
+          <p>If you are evaluating OutSystems itself — not just the migration — the article on <a href="/blog/mendix-vs-outsystems-2026">Mendix vs OutSystems in 2026</a> covers the platform comparison in detail. For organisations weighing OutSystems O11 against ODC as the migration target, see <a href="/blog/outsystems-odc-migration">OutSystems ODC migration: what customers need to know</a>. And if you are building the internal business case for the migration, the <a href="/blog/legacy-migration-business-case">legacy migration business case framework</a> provides a board-ready structure for the financial analysis.</p>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <h3>How long does a typical Mendix to OutSystems migration take?</h3>
+            <p>For a mid-size application (40–80 screens, 3–5 integrations, no mobile offline), the factory phase typically runs 12–20 weeks after the 4-week audit. Larger applications with significant XL-tier screens or custom widgets take longer. The audit produces a binding estimate.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Do we need to give Adapt access to our Mendix environment?</h3>
+            <p>No. Adapt works entirely from exported artefacts: schema exports, data dumps, API documentation, process specs, and screen recordings or live walkthroughs. We do not need Studio Pro access, cloud environment access, or the application's model files.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Which OutSystems target — O11 or ODC?</h3>
+            <p>That depends on your infrastructure strategy and existing OutSystems estate. O11 is the right target if you have an existing O11 environment and applications that are not ready to migrate to ODC. ODC is the right target if you are starting clean on OutSystems and want to avoid a future O11-to-ODC migration. We help you make this decision during the audit based on your current architecture and roadmap.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What happens to Mendix Marketplace components we rely on?</h3>
+            <p>During the audit, Adapt catalogues every Marketplace component in use, identifies OutSystems Forge equivalents where they exist, and flags those that require a custom rebuild. Most common Marketplace components — calendar pickers, chart widgets, file upload handlers, signature pads — have direct or near-equivalent Forge counterparts. Custom components built in-house need to be rebuilt; we include that effort in the audit estimate.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Will our users notice a visual difference?</h3>
+            <p>Standard OutSystems UI patterns are modern and responsive, and they are validated against screen recordings of the Mendix application. For S and M screens, users typically notice no functional difference and often find the OutSystems reactive interface faster. For XL screens with significant custom styling, the visual match is part of the acceptance criteria, and senior UI engineers own that parity work.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Is the migration fixed-price?</h3>
+            <p>Yes. After the audit, Adapt proposes a fixed-price, fixed-scope factory engagement. The scope is defined by the per-screen complexity classification produced in the audit. If the scope changes (new screens in scope, changed requirements), there is a formal change order. There are no open-ended time-and-materials phases.</p>
+          </div>
+
+          <h2>Next Steps</h2>
+
+          <p>A Mendix to OutSystems migration is achievable in a structured, low-risk way when you start from a clear understanding of what moves automatically and where human judgment is required. The automation handles the data layer and integration contracts reliably. The complexity — and the cost — concentrates in the UI tier, particularly in custom widgets and large composite screens.</p>
+
+          <p>The right way to scope any migration is to start with the audit: a 4-week engagement that produces the per-screen complexity breakdown, the Marketplace dependency map, the target architecture, and a fixed-price proposal for the factory phase. If the numbers work, you proceed. If they don't, you have a detailed understanding of your application portfolio that is useful regardless of which path you take next.</p>
+
+          <p>Explore <a href="/mendix">Adapt's Mendix migration services</a> or <a href="/outsystems">OutSystems replatforming services</a> for more context on how the factory works for each stack. When you're ready to scope your specific application, the <a href="/replatforming-audit?utm_campaign=AD-06">Replatforming Audit</a> is the right starting point.</p>
+
+          <!-- ARTICLE_CONTENT_END -->
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

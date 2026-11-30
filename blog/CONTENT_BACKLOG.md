@@ -13,7 +13,7 @@ Articles are picked in priority order (P0 first). When published, move the entry
 - [x] **Mendix to OutSystems Migration: What Moves Automatically and What Doesn't**
   - Target keyword: `mendix to outsystems`, `mendix to outsystems migration`, `migrate mendix app`
   - Angle: our only proven public capability (automatic Mendix→OutSystems conversion). Unclaimed in search.
-- [ ] **OutSystems Traditional Web to Reactive: A Screen-by-Screen Migration Guide**
+- [x] **OutSystems Traditional Web to Reactive: A Screen-by-Screen Migration Guide**
   - Target keyword: `outsystems traditional to reactive`, `traditional web to reactive migration`
   - Angle: the official Conversion Kit does not cover Traditional apps — fill the gap, help the ecosystem.
 - [ ] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps**
@@ -22,6 +22,18 @@ Articles are picked in priority order (P0 first). When published, move the entry
 - [ ] **ASP.NET Web Forms to OutSystems 11: From Source Code to a Running App**
   - Target keyword: `asp.net web forms migration`, `web forms to low code`, `web forms to outsystems`
   - Angle: real measured scope example (anonymised public-sector app: 129 pages, ~110K LOC, 0 stored procedures) — no client name.
+
+
+### P00b — Growth Lab experiment AD-12: clusters we already rank for (added 23 Nov 2026 — pick right after the AD-06 pages)
+
+> Experiment AD-12 (registry: Growth Lab `experiments.json`). Evidence: Google Search Console, 3 months to 23 Nov 2026 — adapt-systems.com gets impressions at ~position 10 for VB6 queries (`vb6 migration` 16, `vb6 application support` 16, `visual basic 6 migration` 15, `is visual basic still used in 2026` 14, `vb6 modernisation` 8, `vb6 end of life`) and COBOL queries (`cobol modernization` 11, `what risks should organizations plan for during cobol modernization?` 9, `cobol migration`). Goal: move these to top 5. Same rules as AD-06: clean-room wording (rebuild from client-owned source code, schemas, data and observed behaviour — never decompiling compiled VB6 binaries or any proprietary format), effort tables with ranges not promises, short FAQ, CTA to /replatforming-audit with `?utm_campaign=AD-12`. Do not cannibalise: if a VB6/COBOL post already exists, deepen and update it instead of writing a new one.
+
+- [ ] **VB6 in 2026: Support, End of Life and Your Migration Options**
+  - Target keyword: `vb6 migration`, `vb6 application support`, `is visual basic still used in 2026`, `vb6 end of life`
+  - Angle: answer "is VB6 still supported / still used?" honestly first, then the three paths (keep and contain, rewrite, rebuild from source with automation) with an effort table.
+- [ ] **COBOL Modernization Risks: What to Plan For Before You Start**
+  - Target keyword: `cobol modernization`, `cobol migration`, `what risks should organizations plan for during cobol modernization?`
+  - Angle: the question people literally ask — a risk checklist (data, batch windows, business rules buried in code, testing/parity, skills), with how parity testing against the legacy system reduces each risk.
 
 ### P0 — High intent, direct commercial relevance
 
@@ -147,4 +159,5 @@ Articles are picked in priority order (P0 first). When published, move the entry
 
 - [x] **Enterprise Application Portfolio Rationalization: A CTO's Guide to Deciding What to Migrate** — published 2026-11-09, slug: /blog/application-portfolio-rationalization
 - [x] **ServiceNow vs Custom Development: When Does It Make Sense to Build Instead of Buy?** — published 2026-11-09, slug: /blog/servicenow-vs-custom-development
+- [x] **OutSystems Traditional Web to Reactive: A Screen-by-Screen Migration Guide** — published 2026-11-30, slug: /blog/outsystems-traditional-to-reactive-migration
 - [x] **Mendix to OutSystems Migration: What Moves Automatically and What Doesn't** — published 2026-11-23, slug: /blog/mendix-to-outsystems-migration

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OutSystems Traditional Web to Reactive Migration: A Screen-by-Screen Guide | Adapt Systems Blog</title>
+  <meta name="description" content="What moves automatically in a Traditional Web to Reactive migration—and what your team must rebuild. Screen-by-screen effort tables for OutSystems O11 projects." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/outsystems-traditional-to-reactive-migration" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="OutSystems Traditional Web to Reactive Migration: A Screen-by-Screen Guide | Adapt Systems" />
+  <meta property="og:description" content="What moves automatically in a Traditional Web to Reactive migration—and what your team must rebuild. Screen-by-screen effort tables for OutSystems O11 projects." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/outsystems-traditional-to-reactive-migration" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero { padding: 96px 0 48px; }
+    .article-hero h1 { max-width: 24ch; font-size: clamp(2rem, 4vw, 3rem); }
+    .article-meta { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+    .article-tag { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: var(--radius-pill); }
+    .article-date { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-reading-time { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); }
+    .article-body { max-width: 720px; margin: 0 auto; padding: 48px 0 96px; }
+    .article-body h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 48px 0 16px; color: var(--ink); }
+    .article-body h3 { font-size: 1.125rem; font-weight: 600; margin: 32px 0 12px; color: var(--ink); }
+    .article-body p { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; }
+    .article-body ul, .article-body ol { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 20px; padding-left: 24px; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .article-body a:hover { color: var(--accent-ink); }
+    .article-body blockquote { border-left: 3px solid var(--accent); margin: 32px 0; padding: 16px 24px; background: var(--surface-alt); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .article-body blockquote p { margin: 0; color: var(--ink); font-style: italic; }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-cta-inline { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin: 48px 0; text-align: center; }
+    .article-cta-inline h3 { margin: 0 0 8px; color: var(--ink); }
+    .article-cta-inline p { color: var(--ink-2); margin: 0 0 20px; font-size: 0.9375rem; }
+    .article-nav { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-nav a { color: var(--accent); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+    .article-nav a:hover { color: var(--accent-ink); }
+    .migration-table { width: 100%; border-collapse: collapse; margin: 24px 0 32px; font-size: 0.9375rem; }
+    .migration-table th { background: var(--surface-alt); color: var(--ink); font-weight: 600; text-align: left; padding: 10px 14px; border-bottom: 2px solid var(--line); font-size: 0.875rem; }
+    .migration-table td { padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+    .migration-table tr:last-child td { border-bottom: none; }
+    .badge-auto { display: inline-block; background: #d1fae5; color: #065f46; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .badge-manual { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .badge-partial { display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .faq-block { border: 1px solid var(--line); border-radius: var(--radius); margin: 32px 0; overflow: hidden; }
+    .faq-item { border-bottom: 1px solid var(--line); padding: 20px 24px; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h3 { margin: 0 0 10px; font-size: 1rem; color: var(--ink); }
+    .faq-item p { margin: 0; font-size: 0.9375rem; }
+    @media (max-width: 980px) { .article-hero { padding: 64px 0 32px; } .article-body { padding: 32px 0 64px; } .migration-table { font-size: 0.875rem; } .migration-table th, .migration-table td { padding: 8px 10px; } }
+    @media (max-width: 600px) { .migration-table { display: block; overflow-x: auto; } }
+  </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Adapt Systems","url":"https://adapt-systems.com/","logo":"https://adapt-systems.com/assets/favicon-512.png"}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted', wait_for_update: 500 });
+  gtag('js', new Date());
+  gtag('config', 'G-3E4M86V6NF');
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">OutSystems Migration</p>
+          <h1 id="article-title">OutSystems Traditional Web to Reactive Migration: A Screen-by-Screen Guide</h1>
+          <div class="article-meta">
+            <span class="article-tag">OutSystems</span>
+            <span class="article-date">2026-11-30</span>
+            <span class="article-reading-time">7 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <p>Most teams discover the same thing midway through an OutSystems Traditional Web to Reactive migration: the tool does more than expected, and less than you'd hoped. The Service Studio "Convert to Reactive" accelerator handles the structural scaffolding reliably—screens, entities, server actions—but it cannot transfer preparation logic, session variables, theme CSS, or anything that depends on server-side rendering. Those gaps aren't small. They are where most of your budget goes.</p>
+
+          <p>This guide breaks down exactly what moves automatically and what needs human hands, with effort ranges per screen complexity tier. If you're scoping a Traditional-to-Reactive project for your O11 environment—or evaluating whether it makes more sense to migrate to ODC or exit the platform entirely—the tables below will give you a realistic baseline.</p>
+
+          <h2>Why Teams Are Making This Move Now</h2>
+
+          <p>OutSystems Traditional Web is the architecture from before 2018. It runs on server-side rendering: each screen interaction posts back to the server, runs a Preparation action, and returns a full or partial HTML payload. Reactive Web, introduced in OutSystems 11, runs on a client-side model: data fetches happen asynchronously via aggregates and data actions, and the UI updates without page reloads.</p>
+
+          <p>OutSystems has been clear that Traditional Web is not on the path to OutSystems Developer Cloud (ODC). If your organisation is planning an O11-to-ODC move, you will pass through Reactive first—there is no direct conversion path from Traditional to ODC. Beyond the architecture roadmap, there are practical day-to-day reasons: Reactive apps run on responsive layouts, support progressive web app features, and benefit from every new OutSystems UI component. Traditional Web is functional but increasingly left behind in the product investment cycle.</p>
+
+          <p>The question is not whether to migrate. It is how much it costs and what breaks. That depends almost entirely on screen-level complexity.</p>
+
+          <h2>What Moves Automatically and What Doesn't</h2>
+
+          <p>Service Studio's conversion accelerator works on a module clone, leaving your original Traditional module untouched. It converts the module's structure—screens, web blocks, entities, structures, roles, server actions, and processes—into Reactive equivalents and publishes the result into Independent Modules. For simple modules, the output is close to production-ready. For complex ones, it is a starting point with mock elements that need manual work.</p>
+
+          <table class="migration-table" aria-label="Elements: automatic migration vs. manual work">
+            <thead>
+              <tr>
+                <th>Element</th>
+                <th>Migration status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Entity definitions</strong></td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Public entities are reused in-place; private entities get empty copies in the Reactive module with no data.</td>
+              </tr>
+              <tr>
+                <td><strong>Roles</strong></td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Public roles are referenced directly; private roles get copies in the Reactive module.</td>
+              </tr>
+              <tr>
+                <td><strong>Server / Service Actions</strong></td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Reusable backend logic transfers cleanly. This is the most reliable part of the conversion.</td>
+              </tr>
+              <tr>
+                <td><strong>Structures</strong></td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Data structures are recreated. No manual intervention needed.</td>
+              </tr>
+              <tr>
+                <td><strong>Processes &amp; Timers</strong></td>
+                <td><span class="badge-auto">Automatic</span></td>
+                <td>Backend-only elements. Convert cleanly regardless of screen complexity.</td>
+              </tr>
+              <tr>
+                <td><strong>Screen layout skeleton</strong></td>
+                <td><span class="badge-partial">Partial</span></td>
+                <td>The screen is created with matching widget positions, but unconverted elements become placeholder mocks marked "ToBeFixed".</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-language resources</strong></td>
+                <td><span class="badge-partial">Partial</span></td>
+                <td>Language resources can be exported from Traditional and re-imported into the Reactive module. Requires a manual export/import step.</td>
+              </tr>
+              <tr>
+                <td><strong>Preparation logic</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>Must be rebuilt as aggregates, data actions, and screen lifecycle events (On Initialize, On Ready, On After Fetch). No automated equivalent.</td>
+              </tr>
+              <tr>
+                <td><strong>Session variables</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>Become client variables. Stored and readable in the browser—never store credentials, tokens, or personal data here. Requires a security review on every occurrence.</td>
+              </tr>
+              <tr>
+                <td><strong>Theme &amp; CSS</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>OutSystems UI (Reactive) uses different widget class names than OutSystems UI Web (Traditional). CSS must be rewritten, not copied over.</td>
+              </tr>
+              <tr>
+                <td><strong>Ajax Refresh patterns</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>Reactive re-renders automatically on data change. Remove Ajax calls and restructure the interaction model around aggregates and client variables.</td>
+              </tr>
+              <tr>
+                <td><strong>Role check functions</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>The Traditional <code>Check&lt;Role&gt;Role()</code> server function cannot run in a Reactive screen context. Rebuild as a data action that outputs a boolean per role, with server-side authorization still enforced on write operations.</td>
+              </tr>
+              <tr>
+                <td><strong>Global exception handlers</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>Exception handling must be rebuilt per screen in Reactive. There is no direct equivalent of the Traditional global exception handler.</td>
+              </tr>
+              <tr>
+                <td><strong>Complex dropdowns (Combo Box)</strong></td>
+                <td><span class="badge-manual">Manual</span></td>
+                <td>The Reactive Dropdown widget uses a different data model. Special values (e.g. "All", "(Select one)") cannot be added the same way—use an On Initialize client action to prepend them to a local list.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>One module-ordering note that trips up multi-module projects: convert producers before consumers. The conversion tool rewires consumer dependencies automatically when it detects a converted producer, but only if the producer is converted first. If you convert a consumer before its producer, interface-level dependencies become mocks that need manual repair. Finish the full post-conversion cycle—fix errors, security review, UAT—on each module before moving to the next.</p>
+
+          <h2>Effort by Screen Complexity Tier</h2>
+
+          <p>These ranges come from scoping exercises on O11 environments of 50–400 screens. They assume a developer familiar with both Traditional and Reactive Web, working with an existing test environment for parallel UAT. They are ranges, not promises—a "medium" screen with an edge-case in its Preparation logic can tip into large territory without warning.</p>
+
+          <table class="migration-table" aria-label="Effort by screen complexity tier">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>What it looks like</th>
+                <th>Effort range per screen</th>
+                <th>What drives the work</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S — Simple</strong></td>
+                <td>Standard list or detail screen. Minimal Preparation (a single aggregate or none). No custom CSS. Standard roles. No Ajax.</td>
+                <td>2–4 hours</td>
+                <td>Layout verification, smoke testing, UAT sign-off. The converter output is close to deployable.</td>
+              </tr>
+              <tr>
+                <td><strong>M — Medium</strong></td>
+                <td>Preparation with 2–4 aggregates, some derived variables. Standard role checks. Light custom CSS. Pagination. No session variables.</td>
+                <td>5–10 hours</td>
+                <td>Rebuilding Preparation as aggregates + On After Fetch. CSS adaptation. Dropdown data source wiring.</td>
+              </tr>
+              <tr>
+                <td><strong>L — Large</strong></td>
+                <td>Multi-step Preparation logic, session variables, Ajax-dependent UI, custom theme overrides, embedded RichWidgets, multi-language support.</td>
+                <td>12–20 hours</td>
+                <td>Session-to-client-variable migration with security review; Ajax removal; full CSS rewrite for affected sections; global exception handler rebuild.</td>
+              </tr>
+              <tr>
+                <td><strong>XL — Complex</strong></td>
+                <td>Custom JavaScript injection, heavily animated UI, role-driven conditional layout showing different content structures per permission level, embedded third-party widgets, or significant business logic embedded in the UI layer.</td>
+                <td>20–40 hours</td>
+                <td>Near-full rebuild of the screen in Reactive from client-owned source code, screen recordings, and observed application behaviour. The converter output serves as a structural reference.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>A portfolio of 150 screens with a typical mix—70% S/M, 20% L, 10% XL—works out to roughly 900–1,500 developer hours before testing overhead. Add 20–30% for regression testing, security review, and dependency management across modules. Those numbers scale with team familiarity with the codebase.</p>
+
+          <p>The XL tier is where the standard tooling reaches its limits. When a screen's behaviour is deeply coupled to server-side rendering, session state, or injected JavaScript, an automated conversion gives you a skeleton with mocks. A skilled team rebuilds from client-owned source code, database schemas, API contracts, and recordings or walkthroughs of how the running application behaves—the same set of inputs any responsible migration works from.</p>
+
+          <div class="article-cta-inline">
+            <h3>How many XL screens do you have?</h3>
+            <p>The Replatforming Audit analyses your O11 environment, classifies every screen by complexity tier, and returns a written scope with effort ranges and a phased delivery plan—in four weeks, at a fixed price.</p>
+            <a class="btn" href="/replatforming-audit?utm_campaign=AD-06">Start with the Audit</a>
+          </div>
+
+          <h2>Security: The Part That Cannot Be Automated</h2>
+
+          <p>Reactive Web shifts significant logic from the server to the client, and that shift creates security obligations the conversion tool cannot resolve for you. Every Traditional-to-Reactive project needs a dedicated security review pass, not just unit testing.</p>
+
+          <p>The three areas that cause the most problems in production:</p>
+
+          <p><strong>Client variables replacing session variables.</strong> In Traditional Web, session variables live on the server and are never exposed to the browser. In Reactive, the equivalent—client variables—are stored in and readable from the browser. If your Traditional app stored user IDs, role tokens, permission flags, or any personal data in session variables, those cannot go directly into client variables. The conversion tool will create client variables and populate them, but the security classification of that data is a human call. Move sensitive retrievals to server action calls that return only what the client needs to display.</p>
+
+          <p><strong>Role checks in screen logic.</strong> The Traditional <code>CheckAdminRole()</code> function runs on the server, where it cannot be bypassed by a client. In Reactive, role checks in screen logic run on the client. A motivated user can inspect and manipulate client-side state. The correct pattern is to use a data action that calls a server action to verify roles, with the data action's boolean output driving show/hide decisions. Server-side authorization must still be enforced on every write operation—the client check is display-only.</p>
+
+          <p><strong>Preparation logic moved to the client.</strong> The conversion tool wraps converted Preparation logic in a client action and creates corresponding wrapper server actions in an "ExposedToClientSide" folder. Review this folder. Any business rule, validation, or security check that ended up there needs to be moved back to a proper server action. Business rules do not belong in client-facing code.</p>
+
+          <p>Failing to address these three areas is not a hypothetical concern. OutSystems' own documentation flags them explicitly in the post-conversion checklist. Build the security review into your project plan, not as an afterthought before go-live.</p>
+
+          <h2>What to Do When the Tool Is Not Enough</h2>
+
+          <p>The honest answer for XL-tier screens—and for any Traditional application where the UI layer carries significant business logic—is that the conversion accelerator produces a starting point, not a result. The gap between the mock-filled output and a production-ready Reactive screen is a rebuild, not a patch.</p>
+
+          <p>Teams have three realistic options when they reach this point:</p>
+
+          <p>First, allocate skilled Reactive developers to rebuild XL screens from observed application behaviour and client-owned source code. This works when you have the team and the timeline. It is slower and more expensive than it looks from the outside, because rebuilding a complex screen requires understanding what the current screen actually does—not just what the code says it does. Screen recordings, documented test cases, and UAT scripts matter here.</p>
+
+          <p>Second, accept functional parity as the goal and redesign UX at the same time. Some teams use the migration as a forcing function to rethink screens that accumulated complexity over years. This is strategically sound but scope-expanding—expect project length to grow by 30–50% when UX redesign is in scope alongside conversion.</p>
+
+          <p>Third, evaluate whether this migration is the right investment at all. If your O11 environment is large, complex, and you are ultimately heading toward ODC or away from the OutSystems platform entirely, a Traditional-to-Reactive conversion may not be the most efficient path. The <a href="/blog/outsystems-odc-migration">ODC migration considerations</a> post and the <a href="/blog/outsystems-tco-analysis">five-year OutSystems TCO analysis</a> cover the financial logic of staying on O11 versus exiting to a fully owned stack.</p>
+
+          <p>The right answer depends on your screen portfolio mix, your team's Reactive fluency, and your medium-term platform intentions. A scoped assessment of your environment gives you those numbers before you commit to a programme of work. See how <a href="/outsystems">Adapt approaches OutSystems engagements</a> for teams working through these decisions, or review our <a href="/legacy-application-modernization-services">replatforming services</a> for context on broader migration options.</p>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>Can I convert a Traditional Web app to Reactive without touching the data layer?</h3>
+              <p>Yes, if your entities are public and held in a separate core services module. The conversion reuses public entities in-place, so your data model is unchanged. If entities are private to the Traditional module, the tool creates empty copies—which means you'll need to handle data migration separately. Decide on entity publicity before you start converting, as it determines where your data lives post-migration.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How long does the conversion tool take to run?</h3>
+              <p>Service Studio scans all modules in your environment to resolve dependencies before converting. In small environments (under 50 modules), this takes a few minutes. Large environments with hundreds of modules can take considerably longer. Run the conversion in a non-production environment and expect to leave it running. The conversion is unattended once started.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Do I need to convert everything at once, or can I do it incrementally?</h3>
+              <p>Incrementally, with discipline. Convert and stabilise one module at a time, in producer-to-consumer order. The tool places a dependency line in converted module descriptions that drives automatic reference rewiring; remove it only after every consumer of that module has also been converted. Running Traditional and Reactive modules in parallel is supported—OutSystems' own recommendation for regression testing is to run both on the same environment and use the Traditional app as the reference for UAT.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What happens to multi-language applications?</h3>
+              <p>Language resources cannot be converted automatically, but they can be exported from your Traditional module and re-imported into the Reactive equivalent. This is a manual step that is easy to miss in the project plan. Add it explicitly to your post-conversion checklist, particularly for applications with more than two supported languages.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is Traditional Web being discontinued in OutSystems O11?</h3>
+              <p>OutSystems has not announced an end-of-life date for Traditional Web in O11. It remains functional and supported in the current version. That said, it is not the architecture path to ODC, and OutSystems UI product investment is concentrated on the Reactive and ODC side. Teams maintaining Traditional Web applications should plan for migration, but there is no published deadline forcing immediate action.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How does Traditional-to-Reactive effort compare to a full platform exit?</h3>
+              <p>It depends heavily on your screen portfolio. For a 150-screen application with mostly S/M-tier screens, a Traditional-to-Reactive migration is typically faster than a full platform exit. For applications where 30% or more of screens are XL-tier—dense business logic in the UI, heavy custom JS, complex session handling—the gap narrows significantly. If you are heading toward ODC anyway, running a TCO analysis across all three paths (stay on Traditional O11, convert to Reactive O11, exit to owned code) before committing is worth the time.</p>
+            </div>
+          </div>
+
+          <h2>Getting the Scope Right Before You Commit</h2>
+
+          <p>A Traditional-to-Reactive migration is a well-understood project type. The tooling is mature, the architecture differences are documented, and the failure modes are predictable. What is not predictable—without looking at your specific environment—is the screen complexity mix, the volume of session variables, the state of your module dependency graph, and whether your team has Reactive experience or will need ramp-up time.</p>
+
+          <p>The scope estimate matters because the difference between a 50% S/M portfolio and a 50% L/XL portfolio is roughly 2× the effort. Getting that wrong at the start is expensive. A structured assessment of your O11 environment, done before the project kicks off, pays for itself in avoided scope surprises.</p>
+
+          <p>If you are evaluating the Traditional-to-Reactive path alongside other options—staying on O11, moving to ODC, or exiting the OutSystems platform—Adapt's <a href="/replatforming-audit?utm_campaign=AD-06">Replatforming Audit</a> covers all three scenarios with a written exit plan and architecture recommendation. It takes four weeks at a fixed price, and the output belongs to you regardless of what you decide.</p>
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

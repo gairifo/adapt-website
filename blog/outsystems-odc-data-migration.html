@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps | Adapt Systems Blog</title>
+  <meta name="description" content="OutSystems O11 to ODC data migration explained: what the Conversion Kit skips, effort by complexity, and how to plan the data layer move safely." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/outsystems-odc-data-migration" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps | Adapt Systems" />
+  <meta property="og:description" content="OutSystems O11 to ODC data migration explained: what the Conversion Kit skips, effort by complexity, and how to plan the data layer move safely." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/outsystems-odc-data-migration" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero {
+      padding: 96px 0 48px;
+    }
+    .article-hero h1 {
+      max-width: 24ch;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .article-tag {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .article-date {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .article-reading-time {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 0 96px;
+    }
+    .article-body h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 48px 0 16px;
+      color: var(--ink);
+    }
+    .article-body h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: var(--ink);
+    }
+    .article-body p {
+      color: var(--ink-2);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+    .article-body ul, .article-body ol {
+      color: var(--ink-2);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      margin: 0 0 20px;
+      padding-left: 24px;
+    }
+    .article-body li {
+      margin-bottom: 8px;
+    }
+    .article-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .article-body a:hover {
+      color: var(--accent-ink);
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 32px 0;
+      padding: 16px 24px;
+      background: var(--surface-alt);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .article-body blockquote p {
+      margin: 0;
+      color: var(--ink);
+      font-style: italic;
+    }
+    .article-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .article-cta-inline {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin: 48px 0;
+      text-align: center;
+    }
+    .article-cta-inline h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .article-cta-inline p {
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      font-size: 0.9375rem;
+    }
+
+    .migration-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 0.9375rem;
+    }
+    .migration-table th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 2px solid var(--line);
+    }
+    .migration-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    .migration-table tr:last-child td {
+      border-bottom: none;
+    }
+    .migration-table .auto {
+      color: #2d9a4a;
+      font-weight: 600;
+    }
+    .migration-table .manual {
+      color: #c05c00;
+      font-weight: 600;
+    }
+    .migration-table .tier {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .article-nav {
+      border-top: 1px solid var(--line);
+      padding-top: 32px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .article-nav a:hover {
+      color: var(--accent-ink);
+    }
+
+    @media (max-width: 980px) {
+      .article-hero { padding: 64px 0 32px; }
+      .article-body { padding: 32px 0 64px; }
+      .migration-table { font-size: 0.875rem; }
+      .migration-table th, .migration-table td { padding: 10px 12px; }
+    }
+    @media (max-width: 600px) {
+      .migration-table { display: block; overflow-x: auto; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adapt Systems",
+  "url": "https://adapt-systems.com/",
+  "logo": "https://adapt-systems.com/assets/favicon-512.png"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-3E4M86V6NF');
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">OutSystems Migration</p>
+          <h1 id="article-title">OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps</h1>
+          <div class="article-meta">
+            <span class="article-tag">ODC Migration</span>
+            <span class="article-date">2026-12-07</span>
+            <span class="article-reading-time">7 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <!-- ARTICLE_CONTENT_START -->
+
+          <p>Most O11-to-ODC migration planning focuses on converting modules into assets, refactoring Traditional Web screens into Reactive, and resolving the patterns the Conversion Assessment Tool flags. Those are real challenges — but they all describe moving your <em>application</em>. Your <em>data</em> is a separate problem entirely, and it is one the OutSystems tooling does not solve for you.</p>
+
+          <p>The O11-to-ODC Conversion Kit translates app structure. It does not move a single row of production data. If your application has years of customer records, transactional history, file attachments, and configuration data sitting in an O11 database, you are responsible for getting all of it into ODC's data layer — with full equivalence between what was there before and what runs in production after. This article explains the gap, what moves automatically versus what requires deliberate engineering effort, and how to scope the data migration work before it surprises you mid-project.</p>
+
+          <h2>What the O11-to-ODC Conversion Kit Actually Covers</h2>
+
+          <p>The Conversion Kit does meaningful work. It translates your O11 module structure into ODC's application-and-library model, converts server actions and service actions to their ODC equivalents, and rewrites entity definitions — the schema — so the OutSystems IDE recognises them in the new environment. If you have a Reactive app that is relatively self-contained, the kit can get you surprisingly far before the manual work begins.</p>
+
+          <p>What it does not touch is the data content sitting in those entity tables. The kit defines <em>where</em> data will live in ODC; it has no mechanism to move <em>what</em> is currently in O11 to that destination. OutSystems' interim answer to this gap is Data Fabric: a capability that lets ODC apps read O11 entities directly via database views, without migrating the data first. During a phased transition, ODC-converted apps consume O11 data as if it were their own — the rows stay in O11, and ODC reads them through a live connection.</p>
+
+          <p>That is a sensible sequencing tool. But it is not a data migration strategy. At some point the O11 environment is decommissioned, and the data must have already moved. The window between "apps converted" and "O11 retired" is where data migration planning either succeeds or compounds your costs.</p>
+
+          <p>It is also worth noting the structural changes the conversion introduces. O11's data layer runs on SQL Server or Oracle, managed inside the OutSystems platform. ODC's data layer runs on Amazon Aurora with PostgreSQL compatibility. Those are not the same database engine, and anything written against SQL Server or Oracle specifics — advanced queries, stored procedures, non-ANSI SQL syntax, proprietary date and binary handling — will need to be reviewed and adapted. The O11 to ODC path is not a schema lift-and-shift; it is a database engine migration layered inside a platform migration.</p>
+
+          <h2>The Data Architecture Differences That Drive Complexity</h2>
+
+          <p>Beyond the engine change, ODC imposes a different set of rules around how data is organised and accessed. Teams that discover these late tend to extend their migration timelines significantly.</p>
+
+          <p><strong>System entities.</strong> In O11, system tables — including internal platform tables — were accessible from advanced queries and aggregates if you needed them. In ODC, that access is restricted. Only the User and Tenant entities are exposed by default. Applications that read O11 system tables directly for user metadata, audit trails, or workflow state need to be rearchitected around ODC's APIs before the data migration can proceed.</p>
+
+          <p><strong>Static entities.</strong> Static entity <em>definitions</em> are converted by the kit, but the values — particularly any that have been modified in production outside a deployment — need to be re-imported explicitly. If your O11 app accumulated configuration records in static entities over time, those values are your responsibility to carry across.</p>
+
+          <p><strong>External database connections.</strong> O11 supports direct connections to external databases. ODC handles these as a separate concept — external entities accessed via connectors. Any data flowing through O11 external connections has its own migration path that sits entirely outside the Conversion Kit.</p>
+
+          <p><strong>Binary and file data.</strong> Large binary content stored in O11 entities (documents, images, attachments) does not transfer automatically. ODC has its own approach to asset storage, and the migration of binary data at volume requires a deliberate pipeline with size and type validation.</p>
+
+          <p><strong>DateTime handling.</strong> ODC stores DateTime values in UTC. If your O11 application stored timestamps without consistent timezone normalisation — a common situation in long-running O11 estates — you may have data quality work to do before the migration, not just during it.</p>
+
+          <h2>What Moves Automatically vs. What Needs a Human</h2>
+
+          <p>This table covers the main data-related elements in an O11-to-ODC migration. The "automatic" column reflects what the Conversion Kit and OutSystems tooling handle; the "manual" column reflects what your team — or a migration partner — must engineer.</p>
+
+          <table class="migration-table" aria-label="O11 to ODC data migration: automatic vs manual">
+            <thead>
+              <tr>
+                <th>Element</th>
+                <th>What moves automatically</th>
+                <th>What needs manual work</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Entity definitions (schema)</strong></td>
+                <td class="auto">✓ Converted by the Conversion Kit to ODC entity structures</td>
+                <td>Relationship constraints, indexes, and nullable rules may need review for PostgreSQL compatibility</td>
+              </tr>
+              <tr>
+                <td><strong>Production data (entity rows)</strong></td>
+                <td class="manual">✗ Not migrated by any OutSystems tool</td>
+                <td>Full ETL pipeline: extract from O11 database, transform for PostgreSQL, load and verify in ODC with row-count and business logic parity checks</td>
+              </tr>
+              <tr>
+                <td><strong>System entity data</strong></td>
+                <td class="manual">✗ Most system entities inaccessible in ODC</td>
+                <td>Re-architect application logic to use ODC User APIs; identify any system-table data the app owns and migrate it to custom entities</td>
+              </tr>
+              <tr>
+                <td><strong>Static entity values</strong></td>
+                <td>Definitions converted; design-time default values carry across</td>
+                <td>Production overrides and accumulated configuration records need explicit re-import to ODC</td>
+              </tr>
+              <tr>
+                <td><strong>Advanced SQL (SQL Server / Oracle syntax)</strong></td>
+                <td class="manual">✗ Not converted; queries run as-is against Aurora PostgreSQL</td>
+                <td>Review all advanced queries and aggregates for ANSI-92 compliance; rewrite SQL Server or Oracle-specific constructs for PostgreSQL</td>
+              </tr>
+              <tr>
+                <td><strong>External database connections</strong></td>
+                <td class="manual">✗ Not in scope for the Conversion Kit</td>
+                <td>Reconfigure as ODC external entities; plan separate data flows for any sync patterns that relied on O11 direct access</td>
+              </tr>
+              <tr>
+                <td><strong>Binary / file attachments</strong></td>
+                <td class="manual">✗ Not migrated automatically</td>
+                <td>Extract from O11, validate types and sizes, load to ODC asset management or external storage; large volumes need a staged pipeline</td>
+              </tr>
+              <tr>
+                <td><strong>BPT / workflow in-flight state</strong></td>
+                <td class="manual">✗ BPT has no equivalent migration path</td>
+                <td>Define a cutover strategy for active process instances; in most cases, let running processes complete in O11 before the data cutover date</td>
+              </tr>
+              <tr>
+                <td><strong>User and authentication data</strong></td>
+                <td>User entity accessible via Data Fabric during transition</td>
+                <td>SSO and identity provider configuration is a separate interoperability setup; test user resolution before cutover</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Inline CTA — after the 3rd section -->
+          <div class="article-cta-inline">
+            <h3>Not sure how much data work your ODC migration involves?</h3>
+            <p>The Adapt Replatforming Audit scopes your data layer alongside your application — schema analysis, SQL inventory, volume estimates, and a written migration plan. Fixed price, 4 weeks.</p>
+            <a class="btn" href="/replatforming-audit?utm_campaign=AD-06">Start with a Replatforming Audit</a>
+          </div>
+
+          <h2>Effort Estimates by Data Complexity Tier</h2>
+
+          <p>These are ranges, not guarantees. Every O11 estate is different. Teams that invested in clean domain boundaries and standard O11 data patterns will sit toward the low end; teams that have been extending O11 with heavy SQL, external databases, or non-standard patterns for a decade will sit toward the high end. The figures below cover the data migration work stream only — application conversion runs in parallel and has its own timeline.</p>
+
+          <table class="migration-table" aria-label="O11 to ODC data migration effort by tier">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Data profile</th>
+                <th>Migration effort</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tier">S — Simple</td>
+                <td>Fewer than 20 entities, no advanced SQL, standard O11 data types throughout, no external database connections, no large binary attachments, no active BPT workflows</td>
+                <td><strong>1–3 weeks</strong>. ETL pipeline is straightforward; parity validation is fast. Data Fabric interoperability covers the transition window without additional complexity.</td>
+              </tr>
+              <tr>
+                <td class="tier">M — Medium</td>
+                <td>20–60 entities, some aggregate SQL or SQL nodes, light use of static entity overrides, file attachments under a few hundred GB, BPT workflows present but mostly inactive</td>
+                <td><strong>4–8 weeks</strong>. Includes SQL review and adaptation for PostgreSQL, a staged binary migration, and full parity testing against the production O11 dataset before cutover.</td>
+              </tr>
+              <tr>
+                <td class="tier">L — Large</td>
+                <td>60–150 entities, significant use of advanced queries or SQL nodes with SQL Server/Oracle specifics, one or more external database connections, active BPT processes, attachments exceeding a few hundred GB</td>
+                <td><strong>2–4 months</strong>. SQL adaptation becomes the critical path. External connection remapping adds scope. BPT cutover planning requires coordination with business process owners.</td>
+              </tr>
+              <tr>
+                <td class="tier">XL — Complex</td>
+                <td>More than 150 entities, heavy SQL Server or Oracle-specific logic embedded across multiple modules, multitenancy implemented in the data layer, large active BPT estate, external databases with bi-directional sync</td>
+                <td><strong>4–9 months</strong>. The data migration becomes a programme in its own right. Schema normalisation, SQL replatforming, and equivalence testing at this scale require dedicated data engineering resource running alongside the app conversion stream.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>One factor that reliably extends timelines: data quality issues discovered during extraction. O11 estates that have operated for many years often have accumulated inconsistencies — orphaned records, referential integrity gaps that the platform never enforced, timestamp values in mixed timezones — that only become visible when you try to load the data into a stricter target environment. Budget time for data cleansing as a first-class activity, not a tail risk.</p>
+
+          <h2>A Practical Approach to the Data Migration Work Stream</h2>
+
+          <p>The O11-to-ODC path works best when data migration is treated as a parallel work stream that starts at the same time as application conversion, not a cleanup task that begins after the apps are "done."</p>
+
+          <p>The sequence that tends to work well for <a href="/outsystems">OutSystems estates</a> of medium to large scale:</p>
+
+          <ol>
+            <li><strong>Schema inventory first.</strong> Before any conversion work starts, extract and document the full O11 entity model: entity names, attributes, data types, relationships, volume estimates per entity, and which entities carry SQL Server- or Oracle-specific constraints. This inventory drives the data migration plan.</li>
+            <li><strong>SQL audit in parallel.</strong> Catalogue every advanced query, SQL node, and external database query in the application portfolio. Classify each one: ANSI-92 compliant (no change needed), minor syntax adjustment, or full rewrite. The rewrite count determines the SQL workstream effort.</li>
+            <li><strong>Use Data Fabric as a transition tool, not a final state.</strong> Data Fabric interoperability lets converted ODC apps read O11 data while the ETL pipeline is built and tested. It is a valuable bridge but should have a planned end date. Keeping two platforms live indefinitely is the hidden cost that blows out O11-to-ODC budgets — a point OutSystems' own cost of migration material acknowledges.</li>
+            <li><strong>Build the ETL with parity testing built in.</strong> The extraction-transform-load pipeline should include automated row-count checks, field-level sampling, and business logic smoke tests at every stage. The goal is to reach cutover knowing — not believing — that the data is equivalent. This is where our approach at <a href="/legacy-application-modernization-services">Adapt Systems</a> focuses: rebuilding and verifying against the behaviour of the running application, not just comparing raw counts.</li>
+            <li><strong>Plan the cutover window.</strong> The final data load — the switchover from Data Fabric reads to ODC-native data — requires a maintenance window. For large estates, that window may be measured in hours; for very large ones, in days. Plan it explicitly, test it in a staging environment first, and have a rollback path.</li>
+          </ol>
+
+          <p>See our earlier article on <a href="/blog/outsystems-odc-migration">what every O11 customer needs to know about the ODC migration</a> for broader context on the platform changes, licensing, and timing considerations. For teams evaluating whether to migrate to ODC or pursue a full exit to an independent stack, the <a href="/blog/outsystems-tco-analysis">OutSystems 5-year TCO analysis</a> is the right starting point.</p>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <h3>Does the O11-to-ODC Conversion Kit migrate my production data?</h3>
+            <p>No. The Conversion Kit translates application structure — modules, entities as schema definitions, server actions, and UI screens — but it has no mechanism for moving data content. Production rows, file attachments, configuration records, and BPT state all remain in O11 after the kit runs. Data migration is a separate work stream that must be engineered independently.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Can my ODC apps use O11 data while the data migration is in progress?</h3>
+            <p>Yes. OutSystems' Data Fabric capability lets ODC apps consume O11 entities via automatically generated database views, without any data being copied. This interoperability is designed specifically to decouple app conversion from data migration. It is a bridge, not a destination: at some point your O11 environment is decommissioned and the data must have fully migrated to ODC before that date.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What is the main technical challenge in the data migration itself?</h3>
+            <p>The database engine change. O11 runs on SQL Server or Oracle; ODC runs on Amazon Aurora, which uses PostgreSQL syntax and semantics. Advanced queries written for SQL Server or Oracle — using T-SQL constructs, Oracle-specific functions, or non-ANSI-92 syntax — do not run as-is on Aurora. For SQL-heavy estates, the SQL audit and rewrite is usually the item that takes the most time and carries the most risk.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How long does the entire O11-to-ODC data migration take?</h3>
+            <p>It depends on data volume, the number of entities, the amount of custom SQL, and whether external databases are involved. Simple, self-contained applications with standard data patterns can complete the data migration in 1–3 weeks. Large estates with heavy SQL, external databases, or active BPT workflows typically require 2–4 months for the data work stream alone. Very complex estates — over 150 entities with significant platform-specific SQL — can take 4–9 months.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Should we start data migration planning before or after starting the app conversion?</h3>
+            <p>At the same time, ideally. The schema inventory and SQL audit that feed the data migration plan are independent of the application conversion work and do not block it. Teams that begin data migration planning only after the apps are converted almost always discover that the data timeline extends the overall project by months — turning what looked like a parallel track into a sequential delay.</p>
+          </div>
+
+          <p>The O11-to-ODC path is well-defined on the application side. The data side is where plans made in a deck meet the reality of what a production database actually contains. If you are sizing an ODC migration and want an honest picture of what the data layer involves, the <a href="/replatforming-audit?utm_campaign=AD-06">Replatforming Audit</a> gives you that — a written scope, timeline estimate, and architecture recommendation for both the app and data work streams, at a fixed price.</p>
+
+          <!-- ARTICLE_CONTENT_END -->
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

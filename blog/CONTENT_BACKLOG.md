@@ -16,7 +16,7 @@ Articles are picked in priority order (P0 first). When published, move the entry
 - [x] **OutSystems Traditional Web to Reactive: A Screen-by-Screen Migration Guide**
   - Target keyword: `outsystems traditional to reactive`, `traditional web to reactive migration`
   - Angle: the official Conversion Kit does not cover Traditional apps — fill the gap, help the ecosystem.
-- [ ] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps**
+- [x] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps**
   - Target keyword: `outsystems odc data migration`, `o11 to odc migration`
   - Angle: the Conversion Kit has no data migration; explain the data path and effort.
 - [ ] **ASP.NET Web Forms to OutSystems 11: From Source Code to a Running App**
@@ -139,6 +139,8 @@ Articles are picked in priority order (P0 first). When published, move the entry
 
 <!-- Move articles here when published. Format: -->
 <!-- - [x] **Title** — published YYYY-MM-DD, slug: /blog/slug -->
+
+- [x] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps** — published 2026-12-07, slug: /blog/outsystems-odc-data-migration
 
 - [x] **The True Cost of Staying on OutSystems: A 5-Year TCO Analysis** — published 2026-06-23, slug: /blog/outsystems-tco-analysis
 - [x] **Oracle Forms Migration: APEX vs Spring Boot vs High-Code — How to Choose** — published 2026-06-23, slug: /blog/oracle-forms-migration-options

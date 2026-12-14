@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASP.NET Web Forms Migration to OutSystems 11: From Source Code to a Running App | Adapt Systems Blog</title>
+  <meta name="description" content="ASP.NET Web Forms migration to OutSystems 11: what moves automatically, what needs a human, and effort ranges by page tier, from a real 129-page scope." />
+  <link rel="canonical" href="https://adapt-systems.com/blog/aspnet-web-forms-migration" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ASP.NET Web Forms Migration to OutSystems 11: From Source Code to a Running App | Adapt Systems" />
+  <meta property="og:description" content="ASP.NET Web Forms migration to OutSystems 11: what moves automatically, what needs a human, and effort ranges by page tier, from a real 129-page scope." />
+  <meta property="og:url" content="https://adapt-systems.com/blog/aspnet-web-forms-migration" />
+  <meta property="og:site_name" content="Adapt Systems" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <script defer src="../script.js"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+  <link rel="shortcut icon" href="../assets/favicon.png" />
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    .article-hero {
+      padding: 96px 0 48px;
+    }
+    .article-hero h1 {
+      max-width: 24ch;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .article-tag {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .article-date {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .article-reading-time {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 0 96px;
+    }
+    .article-body h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 48px 0 16px;
+      color: var(--ink);
+    }
+    .article-body h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: var(--ink);
+    }
+    .article-body p {
+      color: var(--ink-2);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+    .article-body ul, .article-body ol {
+      color: var(--ink-2);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      margin: 0 0 20px;
+      padding-left: 24px;
+    }
+    .article-body li {
+      margin-bottom: 8px;
+    }
+    .article-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .article-body a:hover {
+      color: var(--accent-ink);
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 32px 0;
+      padding: 16px 24px;
+      background: var(--surface-alt);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .article-body blockquote p {
+      margin: 0;
+      color: var(--ink);
+      font-style: italic;
+    }
+    .article-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .article-cta-inline {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin: 48px 0;
+      text-align: center;
+    }
+    .article-cta-inline h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .article-cta-inline p {
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      font-size: 0.9375rem;
+    }
+
+    .migration-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 0.9375rem;
+    }
+    .migration-table th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 2px solid var(--line);
+    }
+    .migration-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    .migration-table tr:last-child td {
+      border-bottom: none;
+    }
+    .migration-table .auto {
+      color: #2d9a4a;
+      font-weight: 600;
+    }
+    .migration-table .manual {
+      color: #c05c00;
+      font-weight: 600;
+    }
+    .migration-table .tier {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .article-nav {
+      border-top: 1px solid var(--line);
+      padding-top: 32px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .article-nav a:hover {
+      color: var(--accent-ink);
+    }
+
+    @media (max-width: 980px) {
+      .article-hero { padding: 64px 0 32px; }
+      .article-body { padding: 32px 0 64px; }
+      .migration-table { font-size: 0.875rem; }
+      .migration-table th, .migration-table td { padding: 10px 12px; }
+    }
+    @media (max-width: 600px) {
+      .migration-table { display: block; overflow-x: auto; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adapt Systems",
+  "url": "https://adapt-systems.com/",
+  "logo": "https://adapt-systems.com/assets/favicon-512.png"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E4M86V6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-3E4M86V6NF');
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Top navigation" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="/" aria-label="Adapt Systems home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#source-stacks">Source stacks</a></li>
+          <li><a href="/#process">Audit</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a class="btn btn-sm" href="/#contact">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <article>
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container fade-up">
+          <p class="eyebrow">ASP.NET Migration</p>
+          <h1 id="article-title">ASP.NET Web Forms Migration to OutSystems 11: From Source Code to a Running App</h1>
+          <div class="article-meta">
+            <span class="article-tag">Web Forms Migration</span>
+            <span class="article-date">2026-12-14</span>
+            <span class="article-reading-time">6 min read</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-body">
+
+          <!-- ARTICLE_CONTENT_START -->
+
+          <p>ASP.NET Web Forms shipped in 2002, and it is the one major ASP.NET stack Microsoft never brought to modern .NET. There is no end-of-life date forcing your hand: Web Forms is part of .NET Framework 4.8, which Microsoft supports for as long as it is installed on a supported version of Windows. But it has no future either. Every new .NET feature, every Linux container, every modern front-end pattern skips it. If you run a Web Forms estate, the real question is not &ldquo;when does it stop working?&rdquo; but &ldquo;what is the cheapest credible way off it?&rdquo;</p>
+
+          <p>This guide covers one specific answer, moving Web Forms applications to OutSystems 11, and is honest about where it fits and where it doesn&rsquo;t. It includes a worked example from a real scoping exercise: an anonymised public-sector application with 129 pages, roughly 110,000 lines of code and zero stored procedures.</p>
+
+          <h2>Why Web Forms Apps Get Stuck</h2>
+
+          <p>Web Forms is built around a server-side page lifecycle, ViewState and postbacks. That model is what made it productive in 2005 and what makes it hard to move today. Microsoft&rsquo;s own <a href="https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet" target="_blank" rel="noopener">ASP.NET support policy</a> lists Web Forms among the components that ship inside .NET Framework, and Microsoft&rsquo;s migration guidance points Web Forms developers toward Blazor, which is a rewrite of the UI layer rather than an upgrade.</p>
+
+          <p>So &ldquo;just upgrade to .NET 8&rdquo; is not available for Web Forms. Whichever path you choose, the pages get rebuilt. The only choices are what you rebuild them into, who does the work, and how you prove the new system behaves like the old one.</p>
+
+          <h2>Your Realistic Exit Paths</h2>
+
+          <p>There are four defensible options, and the right one depends on your team more than on the technology:</p>
+
+          <ul>
+            <li><strong>Stay and contain.</strong> Keep running on .NET Framework 4.8, freeze features, harden the Windows estate. Cheapest in the short term, and perfectly reasonable for an application that rarely changes. The cost is a shrinking hiring pool and growing distance from your security and cloud standards.</li>
+            <li><strong>Rewrite to ASP.NET Core with Blazor or Razor.</strong> Maximum control and no platform licence, but it is a full UI rewrite. The business logic can often be carried across; the pages cannot. This is the natural choice if you have a strong in-house .NET team with capacity.</li>
+            <li><strong>Rebuild on a low-code platform such as OutSystems.</strong> Fastest route to a supported, visual, governed platform, particularly for form-and-workflow applications. The trade-off is platform licensing and dependence on the vendor&rsquo;s roadmap. We cover that cost side in <a href="/blog/low-code-hidden-costs">The Hidden Costs of Low-Code</a>.</li>
+            <li><strong>Replace with a package.</strong> Sometimes the honest answer is that a SaaS product now does what your 2008 application does. Check this before building anything.</li>
+          </ul>
+
+          <p>Adapt works on the second and third paths: rebuilding the application as idiomatic modern code or on OutSystems, from inputs you own. If you are weighing the .NET side more broadly, see our guide to <a href="/blog/dotnet-framework-migration">.NET Framework migration paths</a> and the <a href="/dotnet-framework">.NET Framework landing page</a>.</p>
+
+          <h2>What Moves Automatically vs. What Needs a Human</h2>
+
+          <p>Adapt works clean-room: the rebuild starts from client-owned inputs, meaning your application source code, database schema and data, service contracts, documentation and recordings of the running application. Senior architects own the structural decisions. Within that, here is where the work lands for a typical Web Forms application:</p>
+
+          <table class="migration-table" aria-label="Web Forms to OutSystems 11: automatic vs manual">
+            <thead>
+              <tr>
+                <th>Element</th>
+                <th>Rebuilt mechanically</th>
+                <th>Needs a human decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pages and user controls (.aspx / .ascx)</strong></td>
+                <td class="auto">&#10003; Layout, static content, field-to-widget mapping, screens and reusable Blocks</td>
+                <td>Pages built on third-party control suites (schedulers, rich grids, charting)</td>
+              </tr>
+              <tr>
+                <td><strong>Code-behind event handlers</strong></td>
+                <td class="auto">&#10003; CRUD handlers, validation, navigation, simple calculations</td>
+                <td>Logic that depends on page-lifecycle ordering, dynamically created controls or ViewState side effects</td>
+              </tr>
+              <tr>
+                <td><strong>Master pages</strong></td>
+                <td class="auto">&#10003; Mapped to Layouts</td>
+                <td>Nested masters with conditional markup</td>
+              </tr>
+              <tr>
+                <td><strong>Data access (ADO.NET / Entity Framework)</strong></td>
+                <td class="auto">&#10003; Entities, aggregates, standard queries</td>
+                <td>Hand-tuned SQL and vendor-specific functions</td>
+              </tr>
+              <tr>
+                <td><strong>Database schema and data</strong></td>
+                <td class="auto">&#10003; Entity model and data load scripts</td>
+                <td>Data cleansing, key strategy, how much history to carry</td>
+              </tr>
+              <tr>
+                <td><strong>Authentication and roles</strong></td>
+                <td>Role names and permissions mapped to the target model</td>
+                <td class="manual">Identity design: SSO, password hash handling, role redesign</td>
+              </tr>
+              <tr>
+                <td><strong>ASMX / WCF / SOAP services</strong></td>
+                <td class="auto">&#10003; Consumed or exposed as SOAP or REST</td>
+                <td>Custom bindings, message-level security</td>
+              </tr>
+              <tr>
+                <td><strong>Reports and document output</strong></td>
+                <td>Report inventory and data sources</td>
+                <td class="manual">Choice of reporting approach; usually rebuilt, not converted</td>
+              </tr>
+              <tr>
+                <td><strong>Scheduled jobs and file drops</strong></td>
+                <td>Inventory and trigger logic</td>
+                <td class="manual">Anything running outside the web tier (Windows services, shared folders)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The pattern is consistent: the repetitive, structural work is where automation pays off, while identity, reporting and anything unusual stay with people. Plan for that split instead of assuming a button.</p>
+
+          <h2>A Real Scope: 129 Pages, 110K Lines, Zero Stored Procedures</h2>
+
+          <p>The anonymised public-sector application we scoped had 129 pages and roughly 110,000 lines of code, which works out to about 850 lines per page once shared code is counted. The figure that mattered most was the third one: no stored procedures.</p>
+
+          <p>In many Web Forms estates, business rules are split between code-behind and the database, and the database half is the part nobody can find at 2am. Here, all the logic lived in application source that the client owned and could hand over. That makes the rebuild cleaner and the verification simpler: every rule is in one place, and behaviour can be compared screen by screen against the running system.</p>
+
+          <p>Size alone does not set the price. The mix of simple and complex pages does, which is why we always tier the pages first.</p>
+
+          <div class="article-cta-inline">
+            <h3>Have a Web Forms estate to size?</h3>
+            <p>The Replatforming Audit is fixed price and takes 4 weeks. You get a page-by-page tiering, a target architecture and a quote for the build phase.</p>
+            <a class="btn" href="/replatforming-audit?utm_campaign=AD-06">Start with a Replatforming Audit</a>
+          </div>
+
+          <h2>Effort Ranges by Page Tier</h2>
+
+          <p>The ranges below are indicative planning figures for a conventional team rebuilding pages in OutSystems 11, including testing against the legacy behaviour. They are assumptions for scoping, not a quote; the audit replaces them with measured numbers for your application.</p>
+
+          <table class="migration-table" aria-label="Web Forms to OutSystems 11 effort by page tier">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Typical page</th>
+                <th>Person-days per page</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tier">S</td>
+                <td>Static content, simple list or lookup, basic form</td>
+                <td>0.5&ndash;1.5</td>
+              </tr>
+              <tr>
+                <td class="tier">M</td>
+                <td>Master-detail, validation rules, one or two integrations</td>
+                <td>2&ndash;4</td>
+              </tr>
+              <tr>
+                <td class="tier">L</td>
+                <td>Multi-step workflow, role-dependent behaviour, complex grid</td>
+                <td>5&ndash;10</td>
+              </tr>
+              <tr>
+                <td class="tier">XL</td>
+                <td>Third-party control suite, dynamic controls, heavy reporting</td>
+                <td>10&ndash;20</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>To show how the arithmetic works, take a purely illustrative split of 129 pages: 60 S, 45 M, 18 L and 6 XL. That sums to roughly 270&ndash;570 person-days of page work on a conventional basis. Data load, identity, integrations and reports are separate lines on top. Your split will differ, and a handful of XL pages can move the total more than fifty S pages.</p>
+
+          <p>Adapt&rsquo;s factory is designed to compress the build-heavy part of this; our headline figure is 3&ndash;5&times; faster than traditional SI rewrites. Treat that as a claim to test against your own application during the audit, not a number to put in a business case unchecked. Delivery is phased by module, with each phase verified against the legacy system&rsquo;s observed behaviour before the next starts, so there is no big-bang cutover.</p>
+
+          <p>If you choose OutSystems, decide early between O11 and ODC. OutSystems has publicly said it will keep supporting O11 for customers who stay on it, while ODC is its cloud-native direction; our guide to <a href="/blog/outsystems-odc-migration">ODC migration</a> explains the trade-offs, and <a href="/outsystems">our OutSystems page</a> outlines how we work in that estate.</p>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <h3>Is ASP.NET Web Forms end of life?</h3>
+            <p>Not on its own schedule. Web Forms ships inside .NET Framework 4.8, which stays supported as long as it runs on a supported Windows version. But it is not available on modern .NET, so it will not gain new platform capabilities.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Can we upgrade Web Forms to .NET 8 or later in place?</h3>
+            <p>No. Web Forms does not run on ASP.NET Core. The UI layer has to be rebuilt, commonly in Blazor, Razor Pages or a low-code platform. Business logic and data access can often be reused in the first two cases.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Do we have to migrate everything at once?</h3>
+            <p>No, and we advise against it. Migrate module by module, run old and new side by side with shared sign-in, and retire Web Forms pages as each module is verified. This keeps risk and cash flow under control.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What do you need from us to start?</h3>
+            <p>Only inputs you own: the application source code, the database schema and a copy of representative data, service contracts, any documentation, and recordings or walkthroughs of the key workflows. Nothing needs to touch your production system.</p>
+          </div>
+
+          <p>Web Forms applications are rarely the problem they look like from the outside: they are usually well-bounded, logic-heavy and short on documentation. The first step is a tiered inventory, because that single table drives scope, price and sequencing. If you want one for your estate, the <a href="/replatforming-audit?utm_campaign=AD-06">Replatforming Audit</a> produces it, along with a fixed-price quote. You can also read how the same approach works for <a href="/blog/mendix-to-outsystems-migration">Mendix to OutSystems</a> and <a href="/blog/outsystems-traditional-to-reactive-migration">Traditional to Reactive</a> migrations, or see our wider <a href="/legacy-application-modernization-services">modernization services</a>.</p>
+
+          <!-- ARTICLE_CONTENT_END -->
+
+          <div class="article-nav">
+            <a href="/blog">&larr; Back to all articles</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner fade-up">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta-title">Get a board-ready replatforming plan in 4 weeks.</h2>
+          <p>The Replatforming Audit is fixed price, fully scoped, and ends with a written exit plan, target architecture, and a quote for the factory phase.</p>
+          <div class="cta-actions">
+            <a class="btn" href="https://calendar.app.google/m7cNffxbjTtjZDTH6" target="_blank" rel="noopener">Book a 30-min discovery call</a>
+            <a class="btn btn-ghost" href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../assets/logo.svg" alt="Adapt Systems" />
+        <p>&copy; <span id="year"></span> Adapt Systems. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:hello@adapt-systems.com">hello@adapt-systems.com</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+        <a href="/legacy-application-modernization-services">Services</a>
+        <a href="/webinar">Webinar</a>
+        <a href="/blog">Blog</a>
+        <a href="/careers">Careers</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

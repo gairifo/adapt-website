@@ -19,7 +19,7 @@ Articles are picked in priority order (P0 first). When published, move the entry
 - [x] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps**
   - Target keyword: `outsystems odc data migration`, `o11 to odc migration`
   - Angle: the Conversion Kit has no data migration; explain the data path and effort.
-- [ ] **ASP.NET Web Forms to OutSystems 11: From Source Code to a Running App**
+- [x] **ASP.NET Web Forms to OutSystems 11: From Source Code to a Running App**
   - Target keyword: `asp.net web forms migration`, `web forms to low code`, `web forms to outsystems`
   - Angle: real measured scope example (anonymised public-sector app: 129 pages, ~110K LOC, 0 stored procedures) — no client name.
 
@@ -140,6 +140,7 @@ Articles are picked in priority order (P0 first). When published, move the entry
 <!-- Move articles here when published. Format: -->
 <!-- - [x] **Title** — published YYYY-MM-DD, slug: /blog/slug -->
 
+- [x] **ASP.NET Web Forms Migration to OutSystems 11: From Source Code to a Running App** — published 2026-12-14, slug: /blog/aspnet-web-forms-migration
 - [x] **OutSystems 11 to ODC: Migrating Your Data, Not Just Your Apps** — published 2026-12-07, slug: /blog/outsystems-odc-data-migration
 
 - [x] **The True Cost of Staying on OutSystems: A 5-Year TCO Analysis** — published 2026-06-23, slug: /blog/outsystems-tco-analysis

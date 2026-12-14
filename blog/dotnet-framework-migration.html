@@ -272,7 +272,7 @@
 
           <p><strong>Path 2: Strangler fig.</strong> Stand up a modern .NET application alongside the Framework app and migrate one module, endpoint, or bounded context at a time. Traffic gradually shifts to the new system until the Framework app has no active routes. This is the lower-risk option for large monoliths because the old system remains live and fully operational throughout the migration. Realistic timeline: 6–18 months for large applications. Works best when modules have reasonably clean interfaces and don't share mutable in-process state.</p>
 
-          <p><strong>Path 3: Replatform.</strong> When the codebase is entangled enough — WebForms UI, deeply custom HTTP modules, complex WCF service hierarchies — that an in-place retarget creates as much new code as a fresh build, a structured replatform makes more sense. This means parsing the existing codebase to extract business logic, data models, and integration contracts, then generating idiomatic modern .NET against those specs. <a href="/blog/ai-accelerated-replatforming">AI-assisted replatforming</a> compresses this materially compared to a manual rewrite. Realistic timeline: 4–12 months depending on portfolio size.</p>
+          <p><strong>Path 3: Replatform.</strong> When the codebase is entangled enough — WebForms UI, deeply custom HTTP modules, complex WCF service hierarchies — that an in-place retarget creates as much new code as a fresh build, a structured replatform makes more sense. This means working from client-owned inputs (source code, database schemas, service contracts and observed behaviour) to document the business logic, data models and integration contracts, then generating idiomatic modern .NET against those specs. <a href="/blog/ai-accelerated-replatforming">AI-assisted replatforming</a> compresses this materially compared to a manual rewrite. Realistic timeline: 4–12 months depending on portfolio size.</p>
 
           <div class="article-cta-inline">
             <h3>Not sure which path fits your application?</h3>
@@ -289,7 +289,7 @@
           <p>Migration complexity scales primarily with:</p>
 
           <ul>
-            <li><strong>UI technology</strong> — WebForms is the hardest to migrate (no modern equivalent; requires UI rebuild), MVC is manageable, WebAPI is the most straightforward</li>
+            <li><strong>UI technology</strong> — WebForms is the hardest to migrate (no modern equivalent; requires UI rebuild &mdash; see our <a href="/blog/aspnet-web-forms-migration">ASP.NET Web Forms migration guide</a>), MVC is manageable, WebAPI is the most straightforward</li>
             <li><strong>WCF dependencies</strong> — no direct port to modern .NET; must go to gRPC, CoreWCF, or REST</li>
             <li><strong>Custom HTTP modules and handlers</strong> — these require full rewrites as middleware</li>
             <li><strong>WinForms/WPF components</strong> — these do run on modern .NET (Windows only), so they're portable, but still Windows-bound</li>
@@ -301,7 +301,7 @@
 
           <p>Large portfolios benefit from a systematic approach rather than application-by-application project management. If your portfolio spans more than five or six .NET Framework applications, the discovery and planning phase is where the most leverage exists. A well-structured <a href="/blog/legacy-migration-business-case">migration business case</a> should model the cost of inaction — patching costs, Windows VM overhead, talent premium, dependency pinning — against the migration investment. For most enterprises running meaningful .NET Framework portfolios, the math tips clearly toward migration before the end of 2027.</p>
 
-          <p>If your applications include significant WebForms surface area or a large volume of service code, <a href="/">Adapt Systems'</a> AI factory can parse the existing codebase and accelerate the transformation materially — turning a multi-year manual migration program into a more contained, fixed-price engagement. The architecture decisions stay with your senior engineers; the mechanical transformation gets handled systematically.</p>
+          <p>If your applications include significant WebForms surface area or a large volume of service code, <a href="/">Adapt Systems'</a> AI factory can rebuild them from your own source code, schemas and service contracts and accelerate the transformation materially — turning a multi-year manual migration program into a more contained, fixed-price engagement. The architecture decisions stay with your senior engineers; the mechanical transformation gets handled systematically.</p>
 
           <!-- ARTICLE_CONTENT_END -->
 
